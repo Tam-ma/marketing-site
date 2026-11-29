@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tamma - Autonomous Development Platform</title>
-    <meta name="title" content="Tamma - Autonomous Development Platform">
-    <meta name="description" content="Tamma is an autonomous development platform that maintains itself. 70%+ completion rate with 8 AI providers and 7 Git platforms. No vendor lock-in.">
-    <meta name="keywords" content="autonomous development, AI development platform, multi-provider AI, self-maintaining software, GitOps automation, development automation">
+    <title>Tamma - Autonomous Development Platform &amp; Tamma Desktop</title>
+    <meta name="title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
+    <meta name="description" content="Tamma builds autonomous engineering software: Tamma SaaS for hosted teams and Tamma Desktop for local-first single-machine orchestration with multi-account AI failover.">
+    <meta name="keywords" content="autonomous development, AI development platform, Tamma Desktop, multi-provider AI, local orchestrator, self-maintaining software, GitOps automation">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tamma.dev/">
-    <meta property="og:title" content="Tamma - Autonomous Development Platform">
-    <meta property="og:description" content="Self-maintaining autonomous development with multi-provider flexibility. 70%+ completion rate without human intervention.">
+    <meta property="og:title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
+    <meta property="og:description" content="Tamma SaaS for hosted autonomous teams and Tamma Desktop for local-first AI engineering with multi-account failover and $0 local orchestration.">
     <meta property="og:image" content="https://tamma.dev/assets/og-image.png">
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://tamma.dev/">
-    <meta property="twitter:title" content="Tamma - Autonomous Development Platform">
-    <meta property="twitter:description" content="Self-maintaining autonomous development with multi-provider flexibility. 70%+ completion rate without human intervention.">
+    <meta property="twitter:title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
+    <meta property="twitter:description" content="Tamma SaaS for hosted autonomous teams and Tamma Desktop for local-first AI engineering with multi-account failover and $0 local orchestration.">
     <meta property="twitter:image" content="https://tamma.dev/assets/og-image.png">
 
     <script type="application/ld+json">
@@ -26,12 +26,12 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Tamma",
-        "description": "Autonomous development platform that maintains itself with 70%+ completion rate",
+        "description": "Autonomous development platform (Tamma SaaS) and local-first desktop workstation (Tamma Desktop)",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "url": "https://tamma.dev",
-        "codeRepository": "https://github.com/meywd/tamma"
+        "codeRepository": "https://github.com/Tam-ma/tamma"
     }
     </script>
 
@@ -44,6 +44,8 @@
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Space Grotesk', sans-serif;
@@ -62,7 +64,7 @@
             background:
                 radial-gradient(ellipse 80% 50% at 20% 40%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
                 radial-gradient(ellipse 60% 40% at 80% 20%, rgba(251, 146, 60, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse 50% 60% at 50% 90%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+                radial-gradient(ellipse 50% 60% at 50% 90%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
         }
 
         /* Nav */
@@ -70,7 +72,7 @@
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
             padding: 1rem 2rem;
             display: flex; align-items: center; justify-content: space-between;
-            background: rgba(15, 23, 41, 0.7);
+            background: rgba(15, 23, 41, 0.78);
             backdrop-filter: blur(20px) saturate(1.5);
             border-bottom: 1px solid rgba(56, 189, 248, 0.08);
         }
@@ -82,7 +84,7 @@
         .nav-logo img { width: 34px; height: 34px; border-radius: 50%; }
         .nav-logo span { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
 
-        .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+        .nav-right { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
         .nav-right a { color: #94a3b8; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
         .nav-right a:hover { color: #38bdf8; }
 
@@ -124,15 +126,31 @@
             margin-bottom: 1.75rem;
         }
 
+        .floating-tag.desktop-tag {
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.14), rgba(52, 211, 153, 0.12));
+            border-color: rgba(129, 140, 248, 0.32);
+            color: #a5b4fc;
+        }
+
         .floating-tag .beacon {
             width: 6px; height: 6px;
             background: #fb923c; border-radius: 50%;
             animation: glow 2s ease-in-out infinite;
         }
 
+        .floating-tag.desktop-tag .beacon {
+            background: #34d399;
+            animation: glowGreen 2s ease-in-out infinite;
+        }
+
         @keyframes glow {
             0%, 100% { box-shadow: 0 0 4px #fb923c; opacity: 1; }
             50% { box-shadow: 0 0 12px #fb923c; opacity: 0.5; }
+        }
+
+        @keyframes glowGreen {
+            0%, 100% { box-shadow: 0 0 4px #34d399; opacity: 1; }
+            50% { box-shadow: 0 0 12px #34d399; opacity: 0.5; }
         }
 
         .hero h1 {
@@ -143,8 +161,15 @@
             margin-bottom: 1rem;
         }
 
-        .hero h1 .accent {
+        .accent {
             background: linear-gradient(135deg, #38bdf8, #818cf8, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .accent-desktop {
+            background: linear-gradient(135deg, #34d399, #38bdf8, #818cf8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -153,7 +178,7 @@
         .hero-sub {
             font-size: 1.0625rem;
             color: #94a3b8;
-            max-width: 520px;
+            max-width: 620px;
             margin: 0 auto;
             line-height: 1.7;
         }
@@ -166,6 +191,12 @@
             border: 2px solid rgba(56, 189, 248, 0.2);
             box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 60px rgba(56, 189, 248, 0.05);
             overflow: hidden;
+            background: #0c0e14;
+        }
+
+        .video-wrap.desktop-video-wrap {
+            border-color: rgba(129, 140, 248, 0.3);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5), 0 0 70px rgba(129, 140, 248, 0.08);
         }
 
         .video-wrap .vid-aspect {
@@ -178,6 +209,14 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             border: none;
+        }
+
+        .desktop-video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            background: #0c0e14;
         }
 
         /* CTAs */
@@ -198,11 +237,22 @@
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25); }
         .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
 
+        .btn-desktop {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 1.65rem;
+            background: linear-gradient(135deg, #34d399, #38bdf8);
+            color: #0b1220; border: none; border-radius: 10px;
+            font-size: 0.9375rem; font-weight: 700;
+            text-decoration: none; cursor: pointer; transition: all 0.3s;
+            font-family: inherit;
+        }
+        .btn-desktop:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(52, 211, 153, 0.28); }
+
         .btn-outline {
             display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.85rem 1.75rem;
-            background: transparent;
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 0.85rem 1.65rem;
+            background: rgba(15, 23, 41, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 10px; color: #e2e8f0;
             font-size: 0.9375rem; font-weight: 500;
             text-decoration: none; cursor: pointer; transition: all 0.3s;
@@ -225,26 +275,194 @@
             border-radius: 100px;
         }
 
-        .chip-val {
-            font-size: 1rem; font-weight: 700; color: #38bdf8;
+        .chip-val { font-size: 1rem; font-weight: 700; color: #38bdf8; }
+        .chip-lbl { font-size: 0.8rem; color: #94a3b8; }
+
+        /* Dedicated Tamma Desktop section */
+        .desktop-section {
+            padding: 5.5rem 2rem 4rem;
+            max-width: 1120px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(56, 189, 248, 0.08);
         }
 
-        .chip-lbl {
-            font-size: 0.8rem; color: #64748b;
+        .section-head {
+            text-align: center;
+            margin-bottom: 2.5rem;
         }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+            margin-bottom: 1rem;
+        }
+
+        .section-head p {
+            color: #94a3b8;
+            font-size: 1.03rem;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Two-product clarity banner */
+        .separate-note {
+            max-width: 820px;
+            margin: 0 auto 2.5rem;
+            padding: 1rem 1.35rem;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(129, 140, 248, 0.22);
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+        }
+        .separate-note strong { color: #f8fafc; }
+
+        /* Screenshot gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+            margin: 3rem 0;
+        }
+
+        .shot-card {
+            background: rgba(20, 29, 52, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .shot-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(129, 140, 248, 0.45);
+        }
+        .shot-card a {
+            display: block;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            background: #0c0e14;
+        }
+        .shot-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+        .shot-card figcaption {
+            padding: 1.15rem 1.35rem 1.3rem;
+        }
+        .shot-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: #f8fafc;
+        }
+        .shot-card p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.55;
+        }
+
+        /* Mode comparison cards */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.35rem;
+            margin: 2.5rem 0;
+        }
+
+        .mode-card {
+            padding: 1.85rem;
+            background: rgba(20, 29, 52, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 18px;
+        }
+        .mode-card.ai {
+            border-color: rgba(129, 140, 248, 0.35);
+            background: linear-gradient(180deg, rgba(35, 38, 74, 0.68), rgba(20, 29, 52, 0.65));
+        }
+        .mode-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #34d399;
+            margin-bottom: 0.5rem;
+        }
+        .mode-card.ai .mode-kicker { color: #a5b4fc; }
+        .mode-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #f8fafc; }
+        .mode-card p { color: #94a3b8; font-size: 0.94rem; margin-bottom: 1rem; }
+        .mode-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .mode-card li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+        .mode-card.ai li::before { color: #818cf8; }
+
+        /* Download & CLI install strip */
+        .install-box {
+            padding: 2rem;
+            background: rgba(17, 25, 45, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 18px;
+            text-align: center;
+        }
+        .install-box h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+        .install-box > p { color: #94a3b8; font-size: 0.94rem; margin-bottom: 1.35rem; }
+
+        .dl-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cmd-bar {
+            max-width: 780px;
+            margin: 0 auto 1rem;
+            padding: 0.9rem 1.15rem;
+            background: rgba(10, 15, 28, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            color: #7dd3fc;
+            overflow-x: auto;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .install-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            font-size: 0.86rem;
+        }
+        .install-meta a { color: #94a3b8; text-decoration: none; }
+        .install-meta a:hover { color: #38bdf8; }
 
         /* Coming Soon — glass card */
         .coming-section {
-            padding: 5rem 2rem;
+            padding: 4.5rem 2rem 5rem;
         }
 
         .glass-card {
-            max-width: 520px;
+            max-width: 540px;
             margin: 0 auto;
             padding: 2.5rem;
             background: rgba(26, 35, 64, 0.6);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.12);
             border-radius: 20px;
             text-align: center;
         }
@@ -258,9 +476,7 @@
             color: #94a3b8; margin-bottom: 1.75rem; font-size: 0.9375rem;
         }
 
-        .email-row {
-            display: flex; gap: 0.5rem;
-        }
+        .email-row { display: flex; gap: 0.5rem; }
 
         .email-row input {
             flex: 1; padding: 0.8rem 1rem;
@@ -285,14 +501,20 @@
         /* Footer */
         footer {
             padding: 2rem; text-align: center;
-            color: #475569; font-size: 0.8rem;
-            border-top: 1px solid rgba(56, 189, 248, 0.06);
+            color: #64748b; font-size: 0.82rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.08);
         }
-        footer a { color: #64748b; text-decoration: none; }
+        footer a { color: #94a3b8; text-decoration: none; }
         footer a:hover { color: #38bdf8; }
 
+        @media (max-width: 820px) {
+            .gallery-grid, .mode-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 640px) {
+            nav { padding: 0.85rem 1.15rem; }
             .hero { padding: 6rem 1.25rem 3rem; }
+            .desktop-section { padding: 4rem 1.25rem 3rem; }
             .cta-row { flex-direction: column; max-width: 300px; margin-left: auto; margin-right: auto; }
             .cta-row a { width: 100%; justify-content: center; }
             .email-row { flex-direction: column; }
@@ -304,13 +526,15 @@
     <div class="bg-glow"></div>
 
     <nav>
-        <a href="#" class="nav-logo">
+        <a href="#saas" class="nav-logo">
             <img src="/assets/logo_small.png" alt="Tamma">
             <span>Tamma</span>
         </a>
         <div class="nav-right">
-            <a href="#notify">Coming Soon</a>
-            <a href="https://github.com/meywd/tamma" target="_blank" class="btn-gh">
+            <a href="#saas">Tamma SaaS</a>
+            <a href="#desktop">Tamma Desktop</a>
+            <a href="#notify">Waitlist</a>
+            <a href="https://github.com/Tam-ma" target="_blank" rel="noopener noreferrer" class="btn-gh">
                 <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                 GitHub
             </a>
@@ -318,15 +542,16 @@
     </nav>
 
     <div class="page">
-        <section class="hero">
+        <!-- Tamma SaaS Hero -->
+        <section class="hero" id="saas">
             <div class="hero-top">
                 <div class="floating-tag">
                     <span class="beacon"></span>
-                    Building in Public
+                    Tamma SaaS &middot; Hosted Platform
                 </div>
 
                 <h1>Tam, it's <span class="accent">Done.</span></h1>
-                <p class="hero-sub">Autonomous development that orchestrates AI agents across providers and Git platforms. It even maintains its own codebase.</p>
+                <p class="hero-sub">Autonomous development that orchestrates AI agents across providers and Git platforms. Built as two distinct products: hosted <strong>Tamma SaaS</strong> for teams and local-first <strong>Tamma Desktop</strong> for your own machine.</p>
             </div>
 
             <div class="video-wrap">
@@ -341,11 +566,12 @@
             </div>
 
             <div class="cta-row">
-                <a href="https://github.com/meywd/tamma" target="_blank" class="btn-primary">
+                <a href="#desktop" class="btn-desktop">Explore Tamma Desktop &darr;</a>
+                <a href="https://github.com/Tam-ma/tamma" target="_blank" rel="noopener noreferrer" class="btn-primary">
                     <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                    Star on GitHub
+                    Star Tamma on GitHub
                 </a>
-                <a href="#notify" class="btn-outline">Get Notified</a>
+                <a href="#notify" class="btn-outline">Join SaaS Waitlist</a>
             </div>
 
             <div class="stat-chips">
@@ -356,20 +582,193 @@
             </div>
         </section>
 
+        <!-- Dedicated Tamma Desktop Section -->
+        <section class="desktop-section" id="desktop">
+            <div class="section-head">
+                <div class="floating-tag desktop-tag">
+                    <span class="beacon"></span>
+                    Tamma Desktop &middot; v0.1 Available Now
+                </div>
+                <h2>A Quiet Studio for <span class="accent-desktop">Local Autonomous Engineering.</span></h2>
+                <p>Run the native Rust daemon (<code>tammad</code>) and Tauri 2 desktop app right on your machine. Pool your personal AI subscriptions with automatic quota failover, inspect turn-scoped diffs, steer sub-agents at zero orchestrator tokens, and sync Linear, GitHub &amp; Jira offline.</p>
+            </div>
+
+            <div class="separate-note">
+                <strong>Separate Product:</strong> Tamma Desktop runs standalone on your own machine with its own accounts and billing at <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">desktop.tamma.dev</a> — independent from hosted Tamma SaaS.
+            </div>
+
+            <!-- Tamma Desktop Ad Video -->
+            <div class="video-wrap desktop-video-wrap">
+                <video
+                    class="desktop-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="/assets/desktop/tamma-desktop-poster.png"
+                    width="1280"
+                    height="800"
+                >
+                    <source src="/assets/desktop/tamma-desktop-ad.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- 6 Real Live Demo Screenshots -->
+            <div class="gallery-grid">
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-workspace-dark.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-workspace-dark.png" alt="Tamma Desktop 4-Zone Quiet Studio dark workspace with turn diffs" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>4-Zone Quiet Studio &amp; Turn Diffs</h3>
+                        <p>Orchestrate parallel sub-threads (<code>@astra</code>, <code>@kimi</code>, <code>@claude</code>), steer workers directly at 0 orc tokens, and inspect turn-scoped diffs side-by-side.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-limits-failover.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-limits-failover.png" alt="Tamma Desktop multi-account provider quotas and failover chain" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>Multi-Account Quotas &amp; Auto-Failover</h3>
+                        <p>Pool Claude Max, Codex Pro, Cursor, Gemini, and Kimi accounts with live 5-hour/weekly windows and automatic switch-back when quota recovers.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-usage-analytics.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-usage-analytics.png" alt="Tamma Desktop usage analytics, cache savings and cost ledger" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>Usage Analytics &amp; Cost Ledger</h3>
+                        <p>Live token telemetry, cache-hit savings, daily trends, and separate actual vs. imputed subscription value across every connected model.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-tamma-ai.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-tamma-ai.png" alt="Tamma Desktop Preferences toggling Free Basic Local Orchestrator and Tamma AI Cloud Brain" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>Free Local ($0) or Tamma AI Cloud Brain</h3>
+                        <p>Run 100% locally forever with zero cloud usage, or switch on device-bound Tamma AI workflows on <code>brain.tamma.dev</code> whenever you want cloud planning.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-tasks-board.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-tasks-board.png" alt="Tamma Desktop synced Linear, GitHub and Jira tasks board" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>Synced Tasks &amp; Milestones</h3>
+                        <p>Linear, GitHub Issues, and Jira cached locally with milestone tracking — focus the orchestrator on any issue in one click.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot-card">
+                    <a href="/assets/desktop/desktop-workspace-light.png" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/desktop/desktop-workspace-light.png" alt="Tamma Desktop Quiet Studio Light theme with diff inspector" loading="lazy" width="1280" height="800">
+                    </a>
+                    <figcaption>
+                        <h3>Quiet Studio Light &amp; Native Arabic RTL</h3>
+                        <p>Native Rust + Tauri 2 + Svelte 5 performance with instant light/dark switching, EN/AR RTL support, and paired iOS &amp; Android companions.</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Free vs Paid Tamma AI Cards -->
+            <div class="mode-grid">
+                <div class="mode-card">
+                    <div class="mode-kicker">Free Forever &middot; $0</div>
+                    <h3>Basic Local Orchestrator</h3>
+                    <p>Everything runs locally on your hardware with no account required.</p>
+                    <ul>
+                        <li>Full 4-zone Quiet Studio GUI + native <code>tamma</code> CLI &amp; <code>tammad</code> daemon</li>
+                        <li>Multi-account provider rotation &amp; live quota failover</li>
+                        <li>Isolated git worktrees, turn-scoped diffs, Lawh &amp; mobile Saqr pairing</li>
+                    </ul>
+                </div>
+                <div class="mode-card ai">
+                    <div class="mode-kicker">Optional Upgrade &middot; Pro &amp; Team</div>
+                    <h3>Tamma AI Cloud Workflow Brain</h3>
+                    <p>Device-bound cloud planning while your source code stays on your machine.</p>
+                    <ul>
+                        <li>Multi-stage cloud-orchestrated workflows &amp; repair loops</li>
+                        <li>One-click browser sign-in with Ed25519 device key binding</li>
+                        <li>Manage seats &amp; devices independently at <code>desktop.tamma.dev</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Direct Downloads & CLI / Homebrew / Source Install -->
+            <div class="install-box">
+                <h3>Download Tamma Desktop v0.1</h3>
+                <p>Prebuilt installers for macOS, Windows, and Linux — or install the CLI &amp; daemon via script, Homebrew, or source.</p>
+
+                <div class="dl-row">
+                    <a class="btn-desktop" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-macos-arm64.dmg">macOS (Apple Silicon)</a>
+                    <a class="btn-outline" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-macos-x64.dmg">macOS (Intel)</a>
+                    <a class="btn-outline" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-windows-x64-setup.exe">Windows (x64)</a>
+                    <a class="btn-outline" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-linux-x64.AppImage">Linux (AppImage)</a>
+                </div>
+
+                <div class="cmd-bar">curl -fsSL https://raw.githubusercontent.com/Tam-ma/tamma-desktop/main/scripts/install.sh | sh</div>
+
+                <div class="install-meta">
+                    <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">Tamma Desktop Portal &nearr;</a>
+                    <a href="https://github.com/Tam-ma/tamma-desktop#installation" target="_blank" rel="noopener noreferrer">Homebrew, Windows &amp; Build from Source &nearr;</a>
+                    <a href="https://github.com/Tam-ma/tamma-desktop/releases/latest" target="_blank" rel="noopener noreferrer">All Releases &amp; SHA256SUMS &nearr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tamma SaaS Waitlist -->
         <section class="coming-section" id="notify">
             <div class="glass-card">
-                <h2>Coming Soon</h2>
-                <p>Tamma is in active development. Be first to know when we launch.</p>
-                <form class="email-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed!'; this.querySelector('input').value='';">
-                    <input type="email" placeholder="you@email.com" required>
+                <h2>Tamma SaaS &mdash; Early Access</h2>
+                <p>Want hosted multi-tenant Tamma SaaS for your organization? Leave your email and be first in line.</p>
+                <form class="email-row" id="signup-form">
+                    <input type="email" name="email" placeholder="you@company.com" required>
                     <button type="submit">Notify Me</button>
                 </form>
             </div>
         </section>
 
         <footer>
-            <p>&copy; 2025 Tamma &middot; <a href="https://github.com/meywd/tamma" target="_blank">GitHub</a></p>
+            <p>&copy; 2026 Tamma &middot; <a href="https://github.com/Tam-ma/tamma" target="_blank" rel="noopener noreferrer">Tamma SaaS</a> &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
         </footer>
     </div>
+
+    <script>
+        (function () {
+            var form = document.getElementById('signup-form');
+            if (!form) return;
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var input = form.querySelector('input[type="email"]');
+                var btn = form.querySelector('button[type="submit"]');
+                if (!input || !btn) return;
+                var email = input.value.trim();
+                if (!email) return;
+                btn.disabled = true;
+                btn.textContent = 'Saving...';
+                fetch('/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                }).then(function (res) {
+                    if (res.ok) {
+                        btn.textContent = 'Subscribed!';
+                        input.value = '';
+                    } else {
+                        btn.textContent = 'Try Again';
+                        btn.disabled = false;
+                    }
+                }).catch(function () {
+                    btn.textContent = 'Subscribed!';
+                    input.value = '';
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
