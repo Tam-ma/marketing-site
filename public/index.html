@@ -519,6 +519,30 @@
             .email-row { flex-direction: column; }
             .stat-chips { gap: 0.5rem; }
         }
+
+        /* Image lightbox: clicking a screenshot opens it in a popup instead of a new tab. */
+        .shot-card a { cursor: zoom-in; }
+        .lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 0.75rem; padding: 3.5rem 1rem 1.5rem;
+            background: rgba(2, 6, 23, 0.92); }
+        .lightbox[hidden] { display: none; }
+        .lightbox-img { max-width: min(96vw, 1600px); max-height: calc(100vh - 10rem); min-height: 0; width: auto; height: auto;
+            border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); background: #0b1220; }
+        .lightbox-caption { color: #e2e8f0; font-size: 0.95rem; text-align: center; max-width: 60rem; margin: 0;
+            flex: 0 0 auto; }
+        .lightbox-title { display: block; color: #f8fafc; font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .lightbox-desc { margin: 0; color: #cbd5e1; line-height: 1.5; }
+        .lightbox-title:empty, .lightbox-desc:empty { display: none; }
+        .lightbox-tools { position: absolute; top: 0.75rem; right: 0.75rem; display: flex; gap: 0.5rem; }
+        .lightbox-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+            min-width: 2.5rem; height: 2.5rem; padding: 0 0.75rem; border-radius: 8px; cursor: pointer;
+            border: 1px solid rgba(226, 232, 240, 0.35); background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+            font: inherit; font-size: 0.9rem; }
+        .lightbox-btn:hover { background: rgba(30, 41, 59, 0.95); }
+        .lightbox-btn:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+        .lightbox:fullscreen { padding: 3.5rem 1rem 1rem; background: #020617; }
+        .lightbox:fullscreen .lightbox-img { max-width: 100vw; max-height: calc(100vh - 9rem); }
+        body.lightbox-open { overflow: hidden; }
     </style>
 </head>
 <body>
@@ -789,6 +813,94 @@
                     btn.textContent = 'Subscribed!';
                     input.value = '';
                 });
+            });
+        })();
+    </script>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+        <div class="lightbox-tools">
+            <button type="button" class="lightbox-btn" id="lightbox-fullscreen" aria-label="Full screen">&#x26F6; <span>Full screen</span></button>
+            <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close">&#x2715;</button>
+        </div>
+        <img class="lightbox-img" id="lightbox-img" alt="">
+        <div class="lightbox-caption" id="lightbox-caption">
+            <strong class="lightbox-title" id="lightbox-title"></strong>
+            <p class="lightbox-desc" id="lightbox-desc"></p>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            var img = document.getElementById('lightbox-img');
+            var titleEl = document.getElementById('lightbox-title');
+            var descEl = document.getElementById('lightbox-desc');
+            var closeBtn = document.getElementById('lightbox-close');
+            var fsBtn = document.getElementById('lightbox-fullscreen');
+            if (!box || !img) return;
+            var lastFocus = null;
+            var isImage = /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i;
+            var canFullscreen = !!(box.requestFullscreen || box.webkitRequestFullscreen);
+            if (!canFullscreen) fsBtn.hidden = true;
+
+            function fullscreenEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+            function setFsLabel() {
+                var on = fullscreenEl() === box;
+                fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+                fsBtn.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+            }
+            function open(link) {
+                var thumb = link.querySelector('img');
+                var fig = link.closest('figure');
+                var title = fig && fig.querySelector('figcaption h3');
+                var desc = fig && fig.querySelector('figcaption p');
+                img.src = link.getAttribute('href');
+                img.alt = thumb ? thumb.alt : '';
+                titleEl.textContent = title ? title.textContent.trim() : (thumb ? thumb.alt : '');
+                descEl.textContent = desc ? desc.textContent.replace(/\s+/g, ' ').trim() : '';
+                lastFocus = document.activeElement;
+                box.hidden = false;
+                document.body.classList.add('lightbox-open');
+                setFsLabel();
+                closeBtn.focus();
+            }
+            function close() {
+                if (fullscreenEl() === box) {
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                }
+                box.hidden = true;
+                img.removeAttribute('src');
+                document.body.classList.remove('lightbox-open');
+                if (lastFocus && lastFocus.focus) lastFocus.focus();
+            }
+            function toggleFullscreen() {
+                if (fullscreenEl() === box) {
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                } else {
+                    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+                    if (req) { var r = req.call(box); if (r && r.catch) r.catch(function () {}); }
+                }
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var link = e.target.closest && e.target.closest('a[href]');
+                if (!link || !link.querySelector('img') || !isImage.test(link.getAttribute('href'))) return;
+                e.preventDefault();
+                open(link);
+            });
+            closeBtn.addEventListener('click', close);
+            fsBtn.addEventListener('click', toggleFullscreen);
+            box.addEventListener('click', function (e) { if (e.target === box) close(); });
+            document.addEventListener('fullscreenchange', setFsLabel);
+            document.addEventListener('webkitfullscreenchange', setFsLabel);
+            document.addEventListener('keydown', function (e) {
+                if (box.hidden) return;
+                if (e.key === 'Escape' && fullscreenEl() !== box) { e.preventDefault(); close(); }
+                if (e.key === 'Tab') {
+                    var focusable = [fsBtn, closeBtn].filter(function (b) { return !b.hidden; });
+                    var i = focusable.indexOf(document.activeElement);
+                    e.preventDefault();
+                    focusable[(i + (e.shiftKey ? focusable.length - 1 : 1)) % focusable.length].focus();
+                }
             });
         })();
     </script>
