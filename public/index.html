@@ -203,6 +203,14 @@
             padding-bottom: 56.25%;
         }
 
+        .video-wrap .vid-aspect video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .video-wrap .vid-aspect iframe {
             position: absolute;
             top: 0; left: 0;
@@ -575,6 +583,17 @@
 
                 <h1>Tam, it's <span class="accent">Done.</span></h1>
                 <p class="hero-sub">Autonomous development that orchestrates AI agents across providers and Git platforms. Built as two distinct products: hosted <strong>Tamma SaaS</strong> for teams (coming soon) and local-first <strong>Tamma Desktop</strong> for your own machine.</p>
+            </div>
+
+            <div class="video-wrap desktop-video-wrap">
+                <div class="vid-aspect">
+                    <video autoplay muted loop playsinline preload="metadata"
+                        poster="/assets/video/hero-desktop-poster.jpg"
+                        aria-label="Tamma Desktop finding the coding tools on a computer, checking each tool's version and sign-in, and adding them.">
+                        <source src="/assets/video/hero-desktop.webm" type="video/webm">
+                        <source src="/assets/video/hero-desktop.mp4" type="video/mp4">
+                    </video>
+                </div>
             </div>
 
             <div class="cta-row">
