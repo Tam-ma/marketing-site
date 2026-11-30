@@ -4,33 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tamma - Autonomous Development Platform &amp; Tamma Desktop</title>
-    <meta name="title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
-    <meta name="description" content="Tamma builds autonomous engineering software: Tamma SaaS for hosted teams and Tamma Desktop for local-first single-machine orchestration.">
+    <title>Tamma Desktop: run AI coding agents on your own computer</title>
+    <meta name="title" content="Tamma Desktop: run AI coding agents on your own computer">
+    <meta name="description" content="Tamma Desktop runs AI coding agents on your own computer, through the coding tools you already pay for: Claude Code, Codex, Gemini CLI, Cursor Agent and OpenCode.">
     <meta name="keywords" content="autonomous development, AI development platform, Tamma Desktop, multi-provider AI, local orchestrator, self-maintaining software, GitOps automation">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tamma.dev/">
-    <meta property="og:title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
-    <meta property="og:description" content="Tamma SaaS for hosted autonomous teams and Tamma Desktop for local-first AI engineering.">
+    <meta property="og:title" content="Tamma Desktop: run AI coding agents on your own computer">
+    <meta property="og:description" content="Run AI coding agents on your own computer, through the coding tools you already pay for.">
     <meta property="og:image" content="https://tamma.dev/assets/og-image.png">
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://tamma.dev/">
-    <meta property="twitter:title" content="Tamma - Autonomous Development Platform &amp; Tamma Desktop">
-    <meta property="twitter:description" content="Tamma SaaS for hosted autonomous teams and Tamma Desktop for local-first AI engineering.">
+    <meta property="twitter:title" content="Tamma Desktop: run AI coding agents on your own computer">
+    <meta property="twitter:description" content="Run AI coding agents on your own computer, through the coding tools you already pay for.">
     <meta property="twitter:image" content="https://tamma.dev/assets/og-image.png">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Tamma",
-        "description": "Autonomous development platform (Tamma SaaS) and local-first desktop workstation (Tamma Desktop)",
+        "name": "Tamma Desktop",
+        "description": "Runs AI coding agents on your own computer, through the coding tools you already pay for.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows",
         "url": "https://tamma.dev",
-        "codeRepository": "https://github.com/Tam-ma/tamma"
+        "codeRepository": "https://github.com/Tam-ma/tamma-desktop"
     }
     </script>
 
@@ -201,6 +201,20 @@
         .video-wrap .vid-aspect {
             position: relative;
             padding-bottom: 56.25%;
+        }
+
+        .install-note {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin: 1rem 0;
+        }
+
+        .video-wrap .vid-aspect video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .video-wrap .vid-aspect iframe {
@@ -549,14 +563,15 @@
     <div class="bg-glow"></div>
 
     <nav>
-        <a href="#saas" class="nav-logo">
+        <a href="#desktop" class="nav-logo">
             <img src="/assets/logo_small.png" alt="Tamma">
             <span>Tamma</span>
         </a>
         <div class="nav-right">
-            <a href="#saas">Tamma SaaS</a>
             <a href="#desktop">Tamma Desktop</a>
-            <a href="#notify">Waitlist</a>
+            <a href="#tamma-ai">Tamma AI</a>
+            <a href="#download">Download</a>
+            <a href="#notify">Tamma SaaS</a>
             <a href="https://github.com/Tam-ma" target="_blank" rel="noopener noreferrer" class="btn-gh">
                 <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                 GitHub
@@ -565,70 +580,104 @@
     </nav>
 
     <div class="page">
-        <!-- Tamma SaaS Hero -->
-        <section class="hero" id="saas">
+        <section class="hero" id="desktop">
             <div class="hero-top">
-                <div class="floating-tag">
+                <div class="floating-tag desktop-tag">
                     <span class="beacon"></span>
-                    Tamma SaaS &middot; Coming soon
+                    Tamma Desktop &middot; v0.1 for macOS, Windows and Linux
                 </div>
 
                 <h1>Tam, it's <span class="accent">Done.</span></h1>
-                <p class="hero-sub">Autonomous development that orchestrates AI agents across providers and Git platforms. Built as two distinct products: hosted <strong>Tamma SaaS</strong> for teams (coming soon) and local-first <strong>Tamma Desktop</strong> for your own machine.</p>
+                <p class="hero-sub">Run AI coding agents on your own computer, through the coding tools you already pay for: Claude Code, Codex, Gemini CLI, Cursor Agent and OpenCode.</p>
+            </div>
+
+            <div class="video-wrap desktop-video-wrap">
+                <div class="vid-aspect">
+                    <video autoplay muted loop playsinline preload="metadata"
+                        poster="/assets/video/hero-desktop-poster.jpg"
+                        aria-label="Tamma Desktop finding the coding tools on a computer, checking each tool's version and sign-in, and adding them.">
+                        <source src="/assets/video/hero-desktop.webm" type="video/webm">
+                        <source src="/assets/video/hero-desktop.mp4" type="video/mp4">
+                    </video>
+                </div>
             </div>
 
             <div class="cta-row">
-                <a href="#desktop" class="btn-desktop">Explore Tamma Desktop &darr;</a>
-                <a href="https://github.com/Tam-ma/tamma" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                    Star Tamma on GitHub
-                </a>
-                <a href="#notify" class="btn-outline">Join SaaS Waitlist</a>
+                <a href="#download" class="btn-desktop">Download Tamma Desktop &darr;</a>
+                <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer" class="btn-outline">Source on GitHub</a>
             </div>
-
         </section>
 
-        <!-- Dedicated Tamma Desktop Section -->
-        <section class="desktop-section" id="desktop">
+        <section class="desktop-section">
             <div class="section-head">
-                <div class="floating-tag desktop-tag">
-                    <span class="beacon"></span>
-                    Tamma Desktop &middot; v0.1 Available Now
-                </div>
-                <h2>A Quiet Studio for <span class="accent-desktop">Local Autonomous Engineering.</span></h2>
-                <p>Run the native Rust daemon (<code>tammad</code>) and Tauri 2 desktop app right on your machine.</p>
+                <h2>What Tamma Desktop <span class="accent-desktop">does today</span></h2>
+                <p>Version 0.1. More is on the way; this list only covers what works now.</p>
             </div>
 
-            <div class="separate-note">
-                <strong>Separate Product:</strong> Tamma Desktop runs standalone on your own machine with its own accounts and billing at <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">desktop.tamma.dev</a> — independent from hosted Tamma SaaS.
-            </div>
-
-            <!-- Orchestration Modes (Pure Functionality, No Pricing Claims) -->
             <div class="mode-grid">
                 <div class="mode-card">
-                    <div class="mode-kicker">Local Mode &middot; Bring Your Own AI</div>
-                    <h3>Basic Local Orchestrator</h3>
-                    <p>Runs locally on your machine using your own AI subscriptions.</p>
+                    <h3>Sets up your coding tools</h3>
                     <ul>
-                        <li>Full 4-zone Desktop GUI + native <code>tamma</code> CLI &amp; <code>tammad</code> daemon</li>
+                        <li>Finds the coding tools installed on your computer</li>
+                        <li>Checks each tool's version and whether you're signed in</li>
+                        <li>Signs you in through each tool's own login</li>
+                    </ul>
+                </div>
+                <div class="mode-card">
+                    <h3>Runs agents and shows you the result</h3>
+                    <ul>
+                        <li>Hand a task to an agent, watch it, then merge its work back or cancel it</li>
+                        <li>Look through every change an agent made, and undo back to an earlier point</li>
+                        <li>See a pull request's status and its CI checks</li>
+                    </ul>
+                </div>
+                <div class="mode-card">
+                    <h3>Stays on your side</h3>
+                    <ul>
+                        <li>No analytics or tracking</li>
+                        <li>Cloud features are off unless you turn them on</li>
+                        <li>Includes the <code>tamma</code> command-line tool</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="desktop-section" id="tamma-ai">
+            <div class="section-head">
+                <div class="floating-tag">
+                    <span class="beacon"></span>
+                    Optional paid add-on
+                </div>
+                <h2>Tamma AI: <span class="accent-desktop">planning built for coding</span></h2>
+                <p>Tamma AI decides the steps. Your own coding tools do the work, on your computer.</p>
+            </div>
+
+            <div class="mode-grid">
+                <div class="mode-card ai">
+                    <h3>Coding playbooks</h3>
+                    <ul>
+                        <li>Issue to pull request: clarify, plan, write the code, run tests and lint, fix what fails, then review</li>
+                        <li>Bug fixes start with a failing test that reproduces the bug</li>
+                        <li>Large features split into code and test work that run side by side</li>
+                        <li>Code is reviewed by a different account from the one that wrote it</li>
+                        <li>Tests and lint must pass before a step counts as done</li>
                     </ul>
                 </div>
                 <div class="mode-card ai">
-                    <div class="mode-kicker">Optional Cloud Orchestration</div>
-                    <h3>Tamma AI Cloud Workflow Brain</h3>
-                    <p>Device-bound cloud workflow planning.</p>
-                    <ul>
-                        <li>Cloud-planned multi-stage workflows &amp; structured repair loops</li>
-                        <li>Browser sign-in (RFC 8628) with Ed25519 device key binding</li>
-                        <li>Manage connected devices independently at <code>desktop.tamma.dev</code></li>
-                    </ul>
+                    <h3>What it can and can't see</h3>
+                    <p>Tamma AI never receives your code, diffs, or AI outputs. Your computer sends only the issue text you type, test and lint pass/fail results, and fingerprints of what was produced. The issue text is stored with the workflow on Tamma's servers.</p>
+                    <p>All AI calls run on your machine, on your own accounts, so they use your plan's limits. Tamma AI can't make your computer run its own commands.</p>
                 </div>
             </div>
+            <div class="separate-note">
+                Sign in, connect your computers and choose a plan at <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">desktop.tamma.dev</a>. In v0.1, Tamma AI workflows start from the <code>tamma</code> command line.
+            </div>
+        </section>
 
-            <!-- Direct Downloads & CLI / Homebrew / Source Install -->
+        <section class="desktop-section" id="download">
             <div class="install-box">
-                <h3>Download Tamma Desktop v0.1</h3>
-                <p>Prebuilt installers for macOS, Windows, and Linux — or install the CLI &amp; daemon via script, Homebrew, or source.</p>
+                <h3>Download Tamma Desktop</h3>
+                <p>Free to download. You need at least one coding tool (Claude Code, Codex, Gemini CLI, Cursor Agent or OpenCode) and your own account for it.</p>
 
                 <div class="dl-row">
                     <a class="btn-desktop" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-macos-arm64.dmg">macOS (Apple Silicon)</a>
@@ -637,21 +686,26 @@
                     <a class="btn-outline" href="https://github.com/Tam-ma/tamma-desktop/releases/latest/download/TammaDesktop-linux-x64.AppImage">Linux (AppImage)</a>
                 </div>
 
+                <p class="install-note">The installers aren't code-signed yet. On macOS, if the app is blocked the first time, open System Settings &rarr; Privacy &amp; Security and choose <strong>Open Anyway</strong>. On Windows, choose <strong>More info &rarr; Run anyway</strong>.</p>
+
+                <p>Or install the command-line tool and background service with one command:</p>
                 <div class="cmd-bar">curl -fsSL https://raw.githubusercontent.com/Tam-ma/tamma-desktop/main/scripts/install.sh | sh</div>
 
                 <div class="install-meta">
-                    <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">Tamma Desktop Portal &nearr;</a>
-                    <a href="https://github.com/Tam-ma/tamma-desktop#installation" target="_blank" rel="noopener noreferrer">Homebrew, Windows &amp; Build from Source &nearr;</a>
-                    <a href="https://github.com/Tam-ma/tamma-desktop/releases/latest" target="_blank" rel="noopener noreferrer">All Releases &amp; SHA256SUMS &nearr;</a>
+                    <a href="https://github.com/Tam-ma/tamma-desktop#installation" target="_blank" rel="noopener noreferrer">Other install options &nearr;</a>
+                    <a href="https://github.com/Tam-ma/tamma-desktop/releases/latest" target="_blank" rel="noopener noreferrer">All releases and checksums &nearr;</a>
                 </div>
             </div>
         </section>
 
-        <!-- Tamma SaaS Waitlist -->
         <section class="coming-section" id="notify">
             <div class="glass-card">
-                <h2>Tamma SaaS &mdash; Early Access</h2>
-                <p>Want hosted multi-tenant Tamma SaaS for your organization? Leave your email and be first in line.</p>
+                <div class="floating-tag">
+                    <span class="beacon"></span>
+                    Tamma SaaS &middot; Coming soon
+                </div>
+                <h2>Tamma SaaS for teams</h2>
+                <p>A hosted version for teams: Tamma plans, codes and opens pull requests for your GitHub issues, and a person on your team approves plans and merges. Leave your email to hear when it opens.</p>
                 <form class="email-row" id="signup-form">
                     <input type="email" name="email" placeholder="you@company.com" required>
                     <button type="submit">Notify Me</button>
@@ -660,7 +714,7 @@
         </section>
 
         <footer>
-            <p>&copy; 2026 Tamma &middot; <a href="https://github.com/Tam-ma/tamma" target="_blank" rel="noopener noreferrer">Tamma SaaS</a> &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
+            <p>&copy; 2026 Tamma &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop on GitHub</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
         </footer>
     </div>
 
