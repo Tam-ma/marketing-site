@@ -108,7 +108,10 @@ jobs:
               const routesToml = routes
                 .map((r) => `  { pattern = ${JSON.stringify(r.pattern)}, custom_domain = true }`)
                 .join(",\n");
-              toml += `\nroutes = [\n${routesToml}\n]\n`;
+              toml = toml.replace(
+                "workers_dev = true",
+                `workers_dev = true\nroutes = [\n${routesToml}\n]`,
+              );
             }
             fs.writeFileSync("wrangler.toml", toml);
           '
