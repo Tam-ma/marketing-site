@@ -83,7 +83,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 </ul>
 
 <h3>Network addresses</h3>
-<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. desktop.tamma.dev, the Tamma AI Lite service, the phone relay and these websites keep no per-request logs. Logs on the Tamma AI servers at Hetzner that may contain it are kept for at most 30 days. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
+<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. desktop.tamma.dev, the Tamma AI Lite service, the phone relay and these websites keep no per-request logs. Logs on the Tamma AI servers at Hetzner that may contain it are kept for about 30 days. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
 <!-- LEGAL REVIEW: confirm log retention for desktop.tamma.dev, Tamma AI (Cloudflare and Hetzner) and the relay. Keep the "Tamma AI" list identical to the in-app notice (tamma-desktop). -->
 
 <h3>Accounts (desktop.tamma.dev)</h3>
@@ -107,7 +107,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <table>
     <thead><tr><th>Provider</th><th>What for</th></tr></thead>
     <tbody>
-        <tr><td>Cloudflare, Inc.</td><td>Hosting of the websites, desktop.tamma.dev and its database, Tamma AI Lite, the Saqr phone relay, storage of encrypted backups, network security</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>Hosting of the websites, desktop.tamma.dev and its database, Tamma AI Lite, the Saqr phone relay, storage of encrypted backups, a 30-day record of account deletions, network security</td></tr>
         <tr><td>Hetzner Online GmbH</td><td>Servers for Tamma AI</td></tr>
         <tr><td>Stripe</td><td>Payments and invoices (only if you pay)</td></tr>
         <tr><td>Resend, Inc.</td><td>Sending sign-in emails</td></tr>
@@ -131,9 +131,10 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
         <tr><td>Tamma AI run data</td><td>Deleted within 48 hours of the run's last activity, and never kept more than 7 days after the run starts (copies in encrypted backups expire as described below)</td></tr>
         <tr><td>Tamma AI account records (device ids and public keys, revoked-device records, which server your account uses)</td><td>No fixed expiry: they are needed while you use Tamma AI. Erased when you delete your account; a revoked device's record is kept until then so the device can't be used again. Copies in encrypted backups expire as described below</td></tr>
         <tr><td>Relay messages</td><td>At most 24 hours (delivery receipts up to 7 days)</td></tr>
-        <tr><td>Service logs</td><td>Tamma AI servers at Hetzner: at most 30 days. desktop.tamma.dev, Tamma AI Lite, the relay and the websites: no per-request logs. Cloudflare and Hetzner (including its load balancer) keep their own network and security logs under their own retention policies</td></tr>
+        <tr><td>Service logs</td><td>Tamma AI servers at Hetzner: about 30 days. desktop.tamma.dev, Tamma AI Lite, the relay and the websites: no per-request logs. Cloudflare and Hetzner (including its load balancer) keep their own network and security logs under their own retention policies</td></tr>
         <tr><td>Database recovery copies kept by our hosting provider</td><td>Up to 30 days, then overwritten</td></tr>
-        <tr><td>Encrypted nightly backups of the Tamma AI servers at Hetzner (stored with Cloudflare in the EU), used to recover from a failure and, once a week, to test that a restore works</td><td>About 30 days after each backup is taken, then deleted. If we ever restore from a backup, we repeat every account deletion made since that backup before the service is used again.</td></tr>
+        <tr><td>Encrypted nightly backups of the Tamma AI servers at Hetzner (stored with Cloudflare in the EU), used to recover from a failure and, once a week, to test that a restore works</td><td>About 30 days after each backup is taken, then deleted. If we ever restore the Tamma AI servers from a backup, we repeat every account deletion made since that backup before the service is used again.</td></tr>
+        <tr><td>A record that an account was deleted from Tamma AI (its random account and seat ids and the time only, no name or email), held by Cloudflare on its global network so that a deletion can be repeated after a restore</td><td>30 days, then deleted automatically</td></tr>
         <tr><td>Billing and invoice records (held by Stripe)</td><td>{{BILLING_RETENTION}} (required by tax law)</td></tr>
     </tbody>
 </table>
@@ -143,7 +144,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <p>Two things you can do yourself, at any time, on the <a href="https://desktop.tamma.dev/account">account page</a> at desktop.tamma.dev:</p>
 <ul>
     <li><strong>Download my data:</strong> a JSON file with everything desktop.tamma.dev holds about you.</li>
-    <li><strong>Delete my account:</strong> after you confirm, we immediately delete your account, email, name, sign-in methods, sessions, devices and plan, and sign you out. We also revoke your devices on Tamma AI and erase its records of them, and delete your customer record at Stripe, which cancels any subscription. Tamma AI run data is deleted automatically within 48 hours. Copies in encrypted backups are deleted when those backups expire, about 30 days after each backup is taken. If we ever restore from a backup, we repeat every account deletion made since that backup before the service is used again. If one of those other services is briefly unavailable, we keep retrying automatically until it is done. Stripe may keep invoice records that tax law requires.</li>
+    <li><strong>Delete my account:</strong> after you confirm, we immediately delete your account, email, name, sign-in methods, sessions, devices and plan, and sign you out. We also revoke your devices on Tamma AI and erase its records of them, and delete your customer record at Stripe, which cancels any subscription. Tamma AI run data is deleted automatically within 48 hours. Copies in encrypted backups are deleted when those backups expire, about 30 days after each backup is taken. If we ever restore the Tamma AI servers from a backup, we repeat every account deletion made since that backup before the service is used again; to do that, we keep a record of the deletion (random ids and the time only) for 30 days. If one of those other services is briefly unavailable, we keep retrying automatically until it is done. Stripe may keep invoice records that tax law requires.</li>
 </ul>
 <p>Depending on where you live, you can also ask us to:</p>
 <ul>
