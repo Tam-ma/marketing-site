@@ -134,7 +134,7 @@ jobs:
               (n.title.startsWith("tamma-marketing-site") && n.title.includes("SIGNUPS"));
             const targets = all.filter(isOurs);
             for (const n of all.filter((n) => !isOurs(n) && /signup/i.test(n.title))) {
-              console.log(`::warning::Namespace "${n.title}" looks like a sign-up store but is not this site's; left alone. Check it by hand.`);
+              console.log(`::warning::Namespace "${n.title}" looks like a sign-up store but is not the retired store of this site, so it was left alone. Check it by hand.`);
             }
             if (targets.length === 0) { console.log("No mailing-list store found; nothing to delete."); process.exit(0); }
             for (const ns of targets) {
