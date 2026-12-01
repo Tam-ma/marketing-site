@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:05.919
+This is one real run of Tamma Desktop. Nothing is staged.
+
+2
+00:00:06.919 --> 00:00:09.129
+You ask for a change in plain words.
+
+3
+00:00:09.449 --> 00:00:13.936
+Tamma replies with what it will do, and the checks it will run.
+
+4
+00:00:14.257 --> 00:00:17.729
+Nothing starts until you approve.
+
+5
+00:00:18.729 --> 00:00:21.232
+First, an agent studies your project.
+
+6
+00:00:21.452 --> 00:00:25.867
+It asks before it runs a command.
+
+7
+00:00:26.187 --> 00:00:29.320
+Then a planner writes a plan.
+
+8
+00:00:30.320 --> 00:00:36.279
+A second account, running Codex, reviews the plan.
+
+9
+00:00:36.599 --> 00:00:42.171
+It asks for one change: the tests should not have to wait for the code.
+
+10
+00:00:42.491 --> 00:00:46.499
+The planner answers, and updates the plan.
+
+11
+00:00:46.819 --> 00:00:51.088
+Codex approves. You accept the plan with one click.
+
+12
+00:00:52.088 --> 00:00:56.107
+The coding agent starts. You can send it a message while it works.
+
+13
+00:00:56.327 --> 00:00:59.128
+Here: also reject a negative total.
+
+14
+00:00:59.448 --> 00:01:01.932
+The message is delivered.
+
+15
+00:01:02.252 --> 00:01:07.576
+It writes the tests first, and confirms that only the test file changed.
+
+16
+00:01:07.896 --> 00:01:12.483
+Then it writes the fix, and runs the tests and the lint check.
+
+17
+00:01:13.483 --> 00:01:16.921
+Codex reviews the code, and asks for a change.
+
+18
+00:01:17.241 --> 00:01:21.900
+Remove the extra check. It was not in the plan.
+
+19
+00:01:22.220 --> 00:01:26.774
+You send the comment to the coding agent.
+
+20
+00:01:27.094 --> 00:01:32.931
+The coding agent replies: you asked for it, so I kept it.
+
+21
+00:01:33.251 --> 00:01:37.270
+They disagree, so the decision comes to you.
+
+22
+00:01:37.590 --> 00:01:40.596
+You tell the reviewer to keep the check.
+
+23
+00:01:40.916 --> 00:01:44.618
+Codex looks again, and approves.
+
+24
+00:01:45.618 --> 00:01:50.914
+The real change is in the review panel, line by line.
+
+25
+00:01:51.234 --> 00:01:55.510
+One last question: merge it into your main branch?
+
+26
+00:01:55.830 --> 00:01:59.615
+You say yes, and it is merged.
+
+27
+00:02:01.665 --> 00:02:06.909
+The test that was failing now passes. Eight of eight.
+
+28
+00:02:07.909 --> 00:02:12.559
+From request to merge: five minutes and twenty seconds.
