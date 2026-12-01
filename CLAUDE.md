@@ -44,4 +44,4 @@ The deploy also runs "Delete the retired mailing-list store": the old `SIGNUPS` 
 
 ## Notes
 
-- The numerous `*_SUMMARY.md` / `*_GUIDE.md` / `QUICK*.md` files at the root are historical design/implementation write-ups. Treat them as background, not as current source of truth — verify against the actual files (e.g. README describes a working signup form and analytics that the live `index.html` doesn't currently have).
+- The numerous `*_SUMMARY.md` / `*_GUIDE.md` / `QUICK*.md` files at the root are historical design/implementation write-ups. Treat them as background, not as current source of truth — verify against the actual files (there is no signup form, mailing list or analytics; the README is current).

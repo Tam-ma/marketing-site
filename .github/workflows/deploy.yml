@@ -139,6 +139,13 @@ jobs:
             if (targets.length === 0) { console.log("No mailing-list store found; nothing to delete."); process.exit(0); }
             for (const ns of targets) {
               const keys = JSON.parse(w(["kv", "key", "list", "--namespace-id", ns.id, "--remote"])).map((k) => k.name);
+              // The sign-up store only ever held email:* and ratelimit:* keys.
+              // Anything else means this is not our store: never delete it.
+              const foreign = keys.filter((k) => !k.startsWith("email:") && !k.startsWith("ratelimit:"));
+              if (foreign.length > 0) {
+                console.log(`::warning::Namespace "${ns.title}" holds ${foreign.length} keys that are not sign-up keys; left alone. Check it by hand.`);
+                continue;
+              }
               const emails = keys.filter((k) => k.startsWith("email:")).length;
               console.log(`Namespace ${ns.title}: ${keys.length} keys (${emails} sign-ups).`);
               if (keys.length > 0) {

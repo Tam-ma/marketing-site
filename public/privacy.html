@@ -16,7 +16,7 @@
 <p class="draft-banner">Draft — pending legal review. Items in {{BRACES}} are still to be decided by the company.</p>
 <!-- LEGAL REVIEW: whole document. Placeholders: {{CONTROLLER_ADDRESS}}, {{PRIVACY_EMAIL}},
      {{EU_REPRESENTATIVE}}, {{UK_REPRESENTATIVE}}, {{EFFECTIVE_DATE}}, {{BILLING_RETENTION}},
-     {{LOG_RETENTION}}, {{SUPERVISORY_AUTHORITY}}. -->
+     {{SUPERVISORY_AUTHORITY}}. -->
 
 <h1>Privacy Policy</h1>
 <p class="meta">Version 0.3 (draft) · Effective {{EFFECTIVE_DATE}}</p>
@@ -64,7 +64,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <p>To connect Tamma Desktop to your account, the app and desktop.tamma.dev exchange a one-time device code, the device id and key fingerprint above, and the device name. After you approve the device, the app holds a short-lived seat token and a refresh token, and sends them with its requests to prove it is yours. desktop.tamma.dev knows your account email and the sign-in identity you used (see below). Tamma AI receives only the seat token, which carries random account and seat ids, not your email. Basis: contract.</p>
 
 <h3>Network addresses</h3>
-<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. Service logs that may contain it are kept for {{LOG_RETENTION}}. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
+<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. desktop.tamma.dev, the Tamma AI Lite service, the phone relay and these websites keep no per-request logs. Logs on the Tamma AI servers at Hetzner that may contain it are kept for at most 30 days. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
 <!-- LEGAL REVIEW: confirm log retention for desktop.tamma.dev, Tamma AI (Cloudflare and Hetzner) and the relay. Keep the "Tamma AI" list identical to the in-app notice (tamma-desktop). -->
 
 <h3>Accounts (desktop.tamma.dev)</h3>
@@ -72,7 +72,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
     <li><strong>Account:</strong> email address, display name and profile picture link. If you sign in with GitHub or Google, that provider's user id and email. Basis: contract.</li>
     <li><strong>Devices:</strong> a device id, a public key fingerprint, the device name you approve, and when the device was last seen. Basis: contract.</li>
     <li><strong>Plan and billing:</strong> your plan, beta access, and, if you pay, your Stripe customer and subscription ids and status. Card details go directly to Stripe; we never see them. Basis: contract and legal obligation.</li>
-    <li><strong>Sign-in security:</strong> a session cookie (strictly necessary). Sign-in links, sessions and device codes are stored only as hashes. A sign-in link's row also holds the email it was sent to, until the row is deleted within a day after the link expires. Basis: contract and legitimate interests.</li>
+    <li><strong>Sign-in security:</strong> a session cookie (strictly necessary). Sign-in links, sessions and device codes are stored only as hashes. A sign-in link's row also holds the email it was sent to, until the row is deleted, at most about 25 hours after the link expires. Basis: contract and legitimate interests.</li>
 </ul>
 
 <h3>Websites (tamma.dev, wiki.tamma.dev)</h3>
@@ -108,11 +108,11 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
     <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
     <tbody>
         <tr><td>Your account, devices and plan</td><td>Until you delete your account. Deletion is immediate (see section 6).</td></tr>
-        <tr><td>Sign-in links, sessions, device codes</td><td>Until they expire (minutes to 30 days), then deleted within a day</td></tr>
+        <tr><td>Sign-in links, sessions, device codes</td><td>Until they expire (minutes to 30 days), then deleted within about 25 hours</td></tr>
         <tr><td>Tamma AI run data</td><td>48 hours</td></tr>
         <tr><td>Tamma AI device records (device id and public key)</td><td>Until the device is revoked or your account is deleted</td></tr>
         <tr><td>Relay messages</td><td>At most 24 hours (delivery receipts up to 7 days)</td></tr>
-        <tr><td>Service logs</td><td>{{LOG_RETENTION}}</td></tr>
+        <tr><td>Service logs</td><td>Tamma AI servers at Hetzner: at most 30 days. desktop.tamma.dev, Tamma AI Lite, the relay and the websites: no per-request logs</td></tr>
         <tr><td>Database recovery copies kept by our hosting provider</td><td>Up to 30 days, then overwritten</td></tr>
         <tr><td>Billing and invoice records (held by Stripe)</td><td>{{BILLING_RETENTION}} (required by tax law)</td></tr>
     </tbody>
@@ -160,7 +160,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <p>Tamma is a tool for software developers. It is not meant for anyone under 16, and we do not knowingly collect their data. If you think a child has given us data, contact us and we will delete it.</p>
 
 <h2 id="cookies">10. Cookies</h2>
-<p>desktop.tamma.dev uses only a strictly necessary session cookie to keep you signed in, and two preference cookies that remember the language and colour theme you picked. tamma.dev and wiki.tamma.dev set no cookies of their own. We use no analytics, advertising or tracking cookies, so we don't show a cookie banner.</p>
+<p>desktop.tamma.dev uses only a strictly necessary session cookie to keep you signed in, a strictly necessary sign-in check cookie that lasts 10 minutes when you sign in with GitHub or Google, and two preference cookies that remember the language and colour theme you picked. tamma.dev and wiki.tamma.dev set no cookies of their own. We use no analytics, advertising or tracking cookies, so we don't show a cookie banner.</p>
 
 <h2 id="changes">11. Changes</h2>
 <p>We will post changes here with a new version and date, and tell account holders by email before material changes take effect.</p>
