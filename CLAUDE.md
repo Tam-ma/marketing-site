@@ -19,32 +19,34 @@ npm run logs         # wrangler tail — live production logs
 npm run kv:list      # list signup KV keys (binding=SIGNUPS)
 ```
 
-- **There is no test runner and no linter.** `npm run validate*` are `echo` placeholders, not real checks. `tsc` (via `npm run build`) is the only automated gate — `outDir` is `dist/` but nothing serves `dist/`, so in practice `tsc` is a typecheck. tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, full `strict`); unused vars/params will fail the build.
+- `npm test` runs the mailing-list tests (node:test via tsx). There is no linter; `npm run validate*` are `echo` placeholders. `tsc` (via `npm run build`) is the typecheck — `outDir` is `dist/` but nothing serves `dist/`, so in practice `tsc` is a typecheck. tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, full `strict`); unused vars/params will fail the build.
 - To typecheck without regenerating the sitemap, run `npx tsc` directly.
 
-## Deployment — two models, and they disagree
+## Deployment
 
-Be deliberate about which path you're touching:
+`.github/workflows/deploy.yml` runs `npx wrangler deploy` on push to `main`: the **Worker** in `src/index.ts` is live. It serves `public/` via `[assets]`, redirects `/github/callback`, and handles `/signup` and `/api/unsubscribe`. A daily cron runs the mailing-list retention sweep.
 
-1. **Worker model** (`wrangler.toml` → `main = "src/index.ts"`): used by `npm run deploy*`, `npm run dev`, and `wrangler tail`. The Worker serves `public/` via `[assets]`, redirects `/github/callback` → `https://api.tamma.dev/...`, and handles `POST /signup` inline.
-2. **Pages model** (`.github/workflows/deploy.yml`): on push to `main`, CI runs `wrangler pages deploy public --project-name=tamma-marketing-site`. This deploys **only the `public/` directory as static files** — it does *not* bundle `src/index.ts`, and because only `public` is passed it does not pick up the root `functions/` directory either.
+`functions/signup.ts` (Pages Function) is not deployed; it is a thin wrapper over `src/signup.ts`, so the two can't drift.
 
-Consequence: **`functions/signup.ts` is not reached by the current CI deploy, and `src/index.ts` is not run by it.** If you change signup behaviour, confirm with the user which target is actually live before assuming your change ships. The KV namespace IDs in `wrangler.toml` are placeholders except production (`1a777a77...`).
+## Mailing list (privacy rules — keep them)
 
-## Signup logic is duplicated and has drifted
+All logic is in `src/signup.ts`, tested by `npm test` (`test/signup.test.ts`).
 
-The same flow — email regex validation, normalize (trim+lowercase), 5-signups-per-hour-per-IP rate limit via KV TTL, store under `email:<addr>`, silently succeed on duplicates to avoid enumeration — exists in **both**:
+- Store only: email, sign-up time, consent record (exact text, version, time, source), unsubscribe-token **hash**, expiry. **Never** store or log IP addresses, user agents, or emails in logs.
+- Consent wording lives in `CONSENT_TEXT`/`CONSENT_VERSION` and must match the checkbox label in `public/index.html`; bump the version (in both) whenever the wording changes.
+- Every record expires after `SIGNUP_RETENTION_DAYS` (wrangler.toml). The cron also migrates legacy records (drops `ip`/`userAgent`).
+- `/api/unsubscribe`: GET never deletes (redirects to the `/unsubscribe` page, `public/unsubscribe.html`); POST deletes, RFC 8058 one-click with `?e=&t=`. Keep endpoints off paths that match a static asset (assets are served first).
 
-- `src/index.ts` — `handleSignup()`, the Worker path.
-- `functions/signup.ts` — `onRequestPost` / `onRequestOptions`, the Pages Function path.
+KV key conventions (binding `SIGNUPS`): `email:<normalized-email>` (JSON record), `ratelimit:<scope>:<salted ip hash>` (counter, 1h TTL).
 
-They are not shared code and have already diverged (the Pages version increments the rate-limit counter before storage and on duplicate hits to harden against enumeration; the Worker version does not). **If you fix or change signup behaviour, apply it to both files** unless the user confirms one is dead.
+## Legal pages
 
-KV key conventions (binding `SIGNUPS`): `email:<normalized-email>` (signup record, JSON), `ratelimit:<ip>` (counter, 1h TTL).
+`public/privacy.html`, `terms.html`, `dpa.html`, `subprocessors.html` (style: `legal.css`) are drafts pending legal review. `{{PLACEHOLDERS}}` are owner decisions; `<!-- LEGAL REVIEW -->` comments mark spots for counsel. The privacy policy at `tamma.dev/privacy` is the single policy for all Tamma products.
 
 ## Frontend (`public/`)
 
-- `index.html` is the live landing page (Midnight Ocean redesign, applied in commit `1d23738`). **Its email form is cosmetic** — `onsubmit` only flips the button text to "Subscribed!" and clears the input; it does **not** POST to `/signup`. Wiring it to the backend is unfinished work, not a bug to silently "fix" without asking.
+- `index.html` is the live landing page. Its "Notify me" form POSTs to `/signup` with an explicit consent checkbox.
+- Fonts are self-hosted in `public/fonts/` (OFL). Do not add Google Fonts or other third-party requests: they send visitors' IPs to third parties.
 - Sibling `redesign-*.html`, `*-badges.html`, `*-logos.html`, `golden-stamps.html`, etc. are design prototypes/explorations, not routed pages. Don't assume edits there affect the live site.
 - The explainer video is hosted on Bunny.net Stream and embedded via iframe using the `padding-bottom: 56.25%` aspect-ratio trick. Per README: do **not** put `display: grid` on the iframe's parent — it breaks iframe sizing.
 

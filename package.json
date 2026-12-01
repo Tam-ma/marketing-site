@@ -15,7 +15,8 @@
     "logs": "wrangler tail",
     "validate": "npm run validate:html && npm run validate:css",
     "validate:html": "echo 'HTML validation: Run locally with html-validator'",
-    "validate:css": "echo 'CSS validation: Run locally with stylelint'"
+    "validate:css": "echo 'CSS validation: Run locally with stylelint'",
+    "test": "tsx --test test/*.test.ts"
   },
   "keywords": [
     "tamma",

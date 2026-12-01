@@ -39,8 +39,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -511,6 +512,15 @@
         }
         .email-row button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(251, 146, 60, 0.3); }
 
+        .email-form { display: flex; flex-direction: column; gap: 0.75rem; }
+        .consent-row {
+            display: flex; gap: 0.6rem; align-items: flex-start; text-align: left;
+            color: #94a3b8; font-size: 0.82rem; line-height: 1.5;
+        }
+        .consent-row input { margin-top: 0.2rem; accent-color: #fb923c; flex-shrink: 0; }
+        .consent-row a, .form-status a { color: #38bdf8; }
+        .form-status { min-height: 1.2em; font-size: 0.82rem; color: #94a3b8; }
+
         /* Footer */
         footer {
             padding: 2rem; text-align: center;
@@ -727,15 +737,23 @@
                 </div>
                 <h2>Tamma SaaS for teams</h2>
                 <p>A hosted version for teams: Tamma plans, codes and opens pull requests for your GitHub issues, and a person on your team approves plans and merges. Leave your email to hear when it opens.</p>
-                <form class="email-row" id="signup-form">
-                    <input type="email" name="email" placeholder="you@company.com" required>
-                    <button type="submit">Notify Me</button>
+                <form class="email-form" id="signup-form">
+                    <div class="email-row">
+                        <input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required>
+                        <button type="submit">Notify Me</button>
+                    </div>
+                    <!-- Keep this wording identical to CONSENT_TEXT in src/signup.ts; bump CONSENT_VERSION when it changes. -->
+                    <label class="consent-row">
+                        <input type="checkbox" name="consent" required>
+                        <span>Email me when Tamma SaaS opens. I can unsubscribe at any time. See the <a href="/privacy">privacy policy</a>.</span>
+                    </label>
+                    <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
 
         <footer>
-            <p>&copy; 2026 Tamma &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop on GitHub</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
+            <p>&copy; 2026 Tamma &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop on GitHub</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
         </footer>
     </div>
 
@@ -743,30 +761,44 @@
         (function () {
             var form = document.getElementById('signup-form');
             if (!form) return;
+            var CONSENT_VERSION = 'notify-2026-12-01'; // must match src/signup.ts
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var input = form.querySelector('input[type="email"]');
+                var consent = form.querySelector('input[name="consent"]');
                 var btn = form.querySelector('button[type="submit"]');
-                if (!input || !btn) return;
+                var status = document.getElementById('signup-status');
+                if (!input || !btn || !consent || !status) return;
                 var email = input.value.trim();
                 if (!email) return;
+                if (!consent.checked) {
+                    status.textContent = 'Please tick the box so we may email you.';
+                    return;
+                }
                 btn.disabled = true;
                 btn.textContent = 'Saving...';
+                status.textContent = '';
                 fetch('/signup', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email })
+                    body: JSON.stringify({ email: email, consent: true, consentVersion: CONSENT_VERSION })
                 }).then(function (res) {
                     if (res.ok) {
                         btn.textContent = 'Subscribed!';
                         input.value = '';
+                        consent.checked = false;
+                        status.innerHTML = 'Thanks. You can <a href="/unsubscribe">unsubscribe</a> at any time.';
                     } else {
-                        btn.textContent = 'Try Again';
-                        btn.disabled = false;
+                        return res.text().then(function (msg) {
+                            btn.textContent = 'Try Again';
+                            btn.disabled = false;
+                            status.textContent = res.status === 400 && msg ? msg : 'Something went wrong. Please try again.';
+                        });
                     }
                 }).catch(function () {
-                    btn.textContent = 'Subscribed!';
-                    input.value = '';
+                    btn.textContent = 'Try Again';
+                    btn.disabled = false;
+                    status.textContent = 'Could not reach the server. Please try again.';
                 });
             });
         })();

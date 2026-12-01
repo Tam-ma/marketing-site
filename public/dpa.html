@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Processing Agreement — Tamma</title>
+    <meta name="description" content="Tamma's Data Processing Agreement for Tamma SaaS customers (GDPR Article 28).">
+    <link rel="canonical" href="https://tamma.dev/dpa">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+<main class="legal">
+<p class="draft-banner">Template draft — pending legal review. Not yet offered for signature.</p>
+<!-- LEGAL REVIEW: whole document; SCC module choice and annex details; liability interplay with Terms. -->
+<h1>Data Processing Agreement</h1>
+<p class="meta">Version 0.1 (template) · {{EFFECTIVE_DATE}}</p>
+
+<p>This Data Processing Agreement ("DPA") forms part of the agreement between the customer ("Customer", the controller) and <strong>{{CONTROLLER_NAME}}</strong>, {{CONTROLLER_ADDRESS}} ("Tamma", the processor) for Tamma SaaS. It meets Article 28 of the EU GDPR and UK GDPR, and the service-provider terms of the California Consumer Privacy Act (CCPA).</p>
+
+<h2>1. Scope</h2>
+<p>Tamma processes Customer Personal Data only to provide Tamma SaaS, as described in Annex 1, and only on the Customer's documented instructions. These are the agreement, this DPA, and the Customer's configuration of the service (repositories connected, workflows started, AI provider chosen). Tamma will tell the Customer if it believes an instruction breaks data protection law.</p>
+
+<h2>2. Tamma's obligations</h2>
+<ol>
+    <li><strong>Confidentiality:</strong> only staff who need access have it, and they are bound to confidentiality.</li>
+    <li><strong>Security:</strong> Tamma keeps the technical and organisational measures in Annex 2.</li>
+    <li><strong>Sub-processors:</strong> the Customer authorises the sub-processors listed at <a href="/subprocessors">tamma.dev/subprocessors</a>. Tamma gives at least 30 days' notice of changes; the Customer may object on reasonable data protection grounds, and if no solution is found may end the affected service and get a refund of prepaid fees for it. Tamma imposes the same data protection obligations on each sub-processor and stays responsible for them.</li>
+    <li><strong>Assistance:</strong> Tamma helps the Customer answer data subject requests (access, deletion, correction, export), carry out DPIAs and consult authorities, taking into account the nature of processing.</li>
+    <li><strong>Breach notification:</strong> Tamma notifies the Customer without undue delay and in any case within {{BREACH_NOTICE_HOURS}} hours of becoming aware of a Personal Data Breach affecting Customer Personal Data, with the information Article 33(3) requires as it becomes available.</li>
+    <li><strong>Deletion and return:</strong> when the service ends, Tamma deletes Customer Personal Data within 30 days (backups within a further 7 days), after giving the Customer the chance to export it, unless the law requires keeping it.</li>
+    <li><strong>Audits:</strong> Tamma makes available the information needed to show compliance, answers reasonable security questionnaires once a year, and allows audits by an independent auditor bound by confidentiality, on 30 days' notice, at the Customer's cost.</li>
+    <li><strong>CCPA:</strong> Tamma does not sell or share Customer Personal Data, does not retain, use or disclose it outside the direct business relationship or for any purpose other than the business purposes in Annex 1, and does not combine it with data from other sources except as the CCPA permits.</li>
+</ol>
+
+<h2>3. International transfers</h2>
+<p>Tamma hosts Customer Personal Data in the EU (Finland). Where Tamma or a sub-processor transfers it outside the EEA, UK or Switzerland to a country without an adequacy decision, the parties rely on the EU Standard Contractual Clauses (Commission Decision 2021/914, Module 2 for controller-to-processor and Module 3 for processor-to-processor), with the UK International Data Transfer Addendum for UK data, which are incorporated by reference. AI providers based in China are disabled by default for Tamma's own keys.</p>
+
+<h2>4. Customer's obligations</h2>
+<p>The Customer confirms it has a lawful basis for the data it puts into Tamma SaaS (including personal data of third parties in code, commits and issues), and that its instructions comply with law. If the Customer uses its own AI provider key, that provider acts under the Customer's own contract and is not Tamma's sub-processor.</p>
+
+<h2>5. Liability and order of precedence</h2>
+<p>Liability under this DPA is subject to the limits in the agreement. If this DPA and the agreement conflict, this DPA prevails for data protection matters; the SCCs prevail over both.</p>
+
+<h2>Annex 1 — Details of processing</h2>
+<table>
+<tbody>
+<tr><th>Subject matter and purpose</th><td>Autonomous software development: reading issues and code, planning, writing and reviewing code, opening pull requests, running checks, and keeping an audit trail</td></tr>
+<tr><th>Duration</th><td>The term of the agreement plus the deletion period above</td></tr>
+<tr><th>Data subjects</th><td>Customer's users; people whose data appears in repositories, issues and pull requests (such as contributors and issue reporters)</td></tr>
+<tr><th>Categories of data</th><td>Names, usernames, email addresses, user ids; content of code, commits, issues, comments and documents; IP addresses and browser details in security records</td></tr>
+<tr><th>Special categories</th><td>None intended. The Customer should not put special-category data in repositories processed by Tamma</td></tr>
+<tr><th>Nature of processing</th><td>Storage, retrieval, analysis by AI models, generation of content, transmission to the Customer's git platform</td></tr>
+</tbody>
+</table>
+
+<h2>Annex 2 — Security measures</h2>
+<ul>
+    <li>Encryption in transit (TLS) on all public endpoints; secrets and tenant connection strings encrypted at rest (AES-GCM / envelope encryption).</li>
+    <li>Each organisation in its own database schema with its own database role.</li>
+    <li>Passwords, sessions and tokens stored only as salted hashes.</li>
+    <li>Sensitive-value filtering (API keys, tokens, credentials) before content goes to AI providers.</li>
+    <li>Role-based access, least privilege, logged and time-limited admin impersonation, tamper-evident audit records.</li>
+    <li>Servers behind a firewall that accepts web traffic only from Cloudflare; SSH by key only.</li>
+    <li>EU-only backups kept 7 days; service logs kept 30 days.</li>
+    <li>Incident response with a 72-hour regulator notification process.</li>
+</ul>
+<!-- LEGAL REVIEW: Annex 2 must match reality at signing; refresh before offering. -->
+</main>
+<footer class="legal-footer"><a href="/">tamma.dev</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/subprocessors">Sub-processors</a></footer>
+</body>
+</html>
