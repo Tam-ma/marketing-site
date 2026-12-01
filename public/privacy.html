@@ -64,7 +64,7 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
     <li><strong>Account:</strong> email address, display name and profile picture link. If you sign in with GitHub or Google, that provider's user id and email. Basis: contract.</li>
     <li><strong>Devices:</strong> a device id, a public key fingerprint, the device name you approve, and when the device was last seen. Basis: contract.</li>
     <li><strong>Plan and billing:</strong> your plan, beta access, and, if you pay, your Stripe customer and subscription ids and status. Card details go directly to Stripe; we never see them. Basis: contract and legal obligation.</li>
-    <li><strong>Sign-in security:</strong> a session cookie (strictly necessary) and short-lived sign-in codes, stored only as hashes. Basis: contract and legitimate interests.</li>
+    <li><strong>Sign-in security:</strong> a session cookie (strictly necessary). Sign-in links, sessions and device codes are stored only as hashes. A sign-in link's row also holds the email it was sent to, until the row is deleted within a day after the link expires. Basis: contract and legitimate interests.</li>
 </ul>
 
 <h3>Websites (tamma.dev, wiki.tamma.dev)</h3>
@@ -100,8 +100,9 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
     <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
     <tbody>
         <tr><td>Your account, devices and plan</td><td>Until you delete your account. Deletion is immediate (see section 6).</td></tr>
-        <tr><td>Sign-in links, sessions, device codes</td><td>Until they expire (minutes to 30 days), then deleted</td></tr>
+        <tr><td>Sign-in links, sessions, device codes</td><td>Until they expire (minutes to 30 days), then deleted within a day</td></tr>
         <tr><td>Tamma AI run data</td><td>48 hours</td></tr>
+        <tr><td>Tamma AI device records (device id and public key)</td><td>Until the device is revoked or your account is deleted</td></tr>
         <tr><td>Relay messages</td><td>At most 24 hours (delivery receipts up to 7 days)</td></tr>
         <tr><td>Service logs</td><td>{{LOG_RETENTION}}</td></tr>
         <tr><td>Database recovery copies kept by our hosting provider</td><td>Up to 30 days, then overwritten</td></tr>
@@ -145,13 +146,13 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <!-- LEGAL REVIEW: CCPA thresholds and categories. -->
 
 <h2 id="security">8. Security</h2>
-<p>We encrypt data in transit (TLS). We store sign-in tokens and codes only as hashes, and bind each device to its own key. We restrict and log staff access. If a breach affects your data, we will notify the relevant authority within 72 hours where required, and tell you without undue delay when there is a high risk to you.</p>
+<p>We encrypt data in transit (TLS). We store sign-in tokens and codes only as hashes, and bind each device to its own key. Only a small number of named administrators can access account data. If a breach affects your data, we will notify the relevant authority within 72 hours where required, and tell you without undue delay when there is a high risk to you.</p>
 
 <h2 id="children">9. Children</h2>
 <p>Tamma is a tool for software developers. It is not meant for anyone under 16, and we do not knowingly collect their data. If you think a child has given us data, contact us and we will delete it.</p>
 
 <h2 id="cookies">10. Cookies</h2>
-<p>desktop.tamma.dev uses only cookies that are strictly necessary to keep you signed in, protect forms and remember your language. tamma.dev and wiki.tamma.dev set no cookies of their own. We use no analytics, advertising or tracking cookies, so we don't show a cookie banner.</p>
+<p>desktop.tamma.dev uses only a strictly necessary session cookie to keep you signed in, and two preference cookies that remember the language and colour theme you picked. tamma.dev and wiki.tamma.dev set no cookies of their own. We use no analytics, advertising or tracking cookies, so we don't show a cookie banner.</p>
 
 <h2 id="changes">11. Changes</h2>
 <p>We will post changes here with a new version and date, and tell account holders by email before material changes take effect.</p>

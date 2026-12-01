@@ -122,9 +122,20 @@ jobs:
             const os = require("node:os");
             const path = require("node:path");
             const w = (args) => execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
-            const titles = ["tamma-marketing-site-SIGNUPS", "SIGNUPS", "tamma-marketing-site-SIGNUPS_preview", "SIGNUPS_preview"];
+            // Every namespace this site ever bound as SIGNUPS: the default
+            // titles, any "tamma-marketing-site*SIGNUPS*" title (env/preview
+            // variants), and the id the old [env.production] config bound.
+            const KNOWN_IDS = ["1a777a77eea149db80b01dd54392756f"];
             const all = JSON.parse(w(["kv", "namespace", "list"]));
-            const targets = all.filter((n) => titles.includes(n.title));
+            console.log(`KV namespaces on this account: ${all.map((n) => n.title).join(", ") || "(none)"}`);
+            const isOurs = (n) =>
+              KNOWN_IDS.includes(n.id) ||
+              /^SIGNUPS(_preview)?$/.test(n.title) ||
+              (n.title.startsWith("tamma-marketing-site") && n.title.includes("SIGNUPS"));
+            const targets = all.filter(isOurs);
+            for (const n of all.filter((n) => !isOurs(n) && /signup/i.test(n.title))) {
+              console.log(`::warning::Namespace "${n.title}" looks like a sign-up store but is not this site's; left alone. Check it by hand.`);
+            }
             if (targets.length === 0) { console.log("No mailing-list store found; nothing to delete."); process.exit(0); }
             for (const ns of targets) {
               const keys = JSON.parse(w(["kv", "key", "list", "--namespace-id", ns.id, "--remote"])).map((k) => k.name);
@@ -132,12 +143,13 @@ jobs:
               console.log(`Namespace ${ns.title}: ${keys.length} keys (${emails} sign-ups).`);
               if (keys.length > 0) {
                 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "purge-"));
-                const file = path.join(dir, "keys.json");
-                fs.writeFileSync(file, JSON.stringify(keys));
-                w(["kv", "bulk", "delete", file, "--namespace-id", ns.id, "--remote", "--force"]);
-                fs.rmSync(dir, { recursive: true, force: true });
-                const left = JSON.parse(w(["kv", "key", "list", "--namespace-id", ns.id, "--remote"])).length;
-                if (left !== 0) throw new Error(`${left} keys still present in ${ns.title}`);
+                try {
+                  const file = path.join(dir, "keys.json");
+                  fs.writeFileSync(file, JSON.stringify(keys));
+                  w(["kv", "bulk", "delete", file, "--namespace-id", ns.id, "--remote", "--force"]);
+                } finally {
+                  fs.rmSync(dir, { recursive: true, force: true });
+                }
               }
               w(["kv", "namespace", "delete", "--namespace-id", ns.id, "--skip-confirmation"]);
               console.log(`Deleted ${emails} sign-ups and the namespace ${ns.title}.`);
