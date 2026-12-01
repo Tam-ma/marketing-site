@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <title>Sub-processors — Tamma</title>
     <meta name="description" content="The service providers Tamma uses to process personal data.">
     <link rel="canonical" href="https://tamma.dev/subprocessors">
@@ -16,41 +17,21 @@
 <!-- LEGAL REVIEW: confirm each entity, location and transfer mechanism against the signed DPA. -->
 <h1>Sub-processors</h1>
 <p class="meta">Last updated {{EFFECTIVE_DATE}}</p>
-<p>These companies process personal data for Tamma. Each is bound by a written data processing agreement. Customers who have signed our <a href="/dpa">DPA</a> get at least 30 days' notice by email before we add or replace a sub-processor and may object. To subscribe to notices, email <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}</a>.</p>
+<p>These companies process personal data for Tamma Desktop, Tamma AI, desktop.tamma.dev and our websites. Each is bound by a written data processing agreement. We update this page before we add or replace one. Questions: <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}</a>.</p>
+<p>Tamma Desktop calls AI providers directly from your computer, with your own accounts and keys. Those providers are not our sub-processors; your own agreements with them apply.</p>
 
-<h2>Infrastructure</h2>
-<table>
-<thead><tr><th>Sub-processor</th><th>Purpose</th><th>Products</th><th>Data location</th><th>Transfer safeguard</th></tr></thead>
-<tbody>
-<tr><td>Hetzner Online GmbH (Germany)</td><td>Servers and storage</td><td>SaaS, Tamma AI gateway</td><td>Helsinki, Finland (EU)</td><td>None needed (EU)</td></tr>
-<tr><td>Cloudflare, Inc. (USA)</td><td>Websites, edge network and DDoS protection, Tamma AI Lite, desktop.tamma.dev database, mailing list storage</td><td>All</td><td>Stored in the EU where Cloudflare supports it; traffic passes the nearest edge location</td><td>EU-US Data Privacy Framework; SCCs</td></tr>
-</tbody>
-</table>
-
-<h2>Accounts, billing and email</h2>
-<table>
-<thead><tr><th>Sub-processor</th><th>Purpose</th><th>Products</th><th>Data location</th><th>Transfer safeguard</th></tr></thead>
-<tbody>
-<tr><td>Stripe Payments Europe Ltd / Stripe, Inc.</td><td>Payments, subscriptions, invoices</td><td>Desktop, SaaS</td><td>EU and USA</td><td>DPF; SCCs</td></tr>
-<tr><td>Resend, Inc. (USA)</td><td>Sending account emails</td><td>Desktop, SaaS</td><td>USA</td><td>SCCs</td></tr>
-<tr><td>GitHub, Inc. (USA)</td><td>Sign-in with GitHub; GitHub App access to customer repositories</td><td>Desktop, SaaS</td><td>USA</td><td>DPF; SCCs</td></tr>
-<tr><td>Google LLC (USA)</td><td>Sign-in with Google</td><td>Desktop</td><td>USA</td><td>DPF; SCCs</td></tr>
-</tbody>
-</table>
-
-<h2>AI model providers (Tamma SaaS, Tamma's key only)</h2>
-<p>Used only when an organisation runs AI on Tamma's key. With your own key, the provider is your own processor, not ours. Providers based in China (DeepSeek, Moonshot, Zhipu z.ai) are off by default and available only with your own key.</p>
 <table>
 <thead><tr><th>Sub-processor</th><th>Purpose</th><th>Data location</th><th>Transfer safeguard</th></tr></thead>
 <tbody>
-<tr><td>Anthropic, PBC (USA)</td><td>AI models</td><td>USA</td><td>SCCs</td></tr>
-<tr><td>OpenAI, L.L.C. (USA)</td><td>AI models</td><td>USA</td><td>SCCs</td></tr>
-<tr><td>Google LLC (USA)</td><td>Gemini AI models</td><td>USA</td><td>DPF; SCCs</td></tr>
-<tr><td>Groq, Inc. (USA)</td><td>AI models</td><td>USA</td><td>SCCs</td></tr>
-<tr><td>OpenRouter, Inc. (USA)</td><td>Routing to AI models</td><td>USA (and the routed model's provider)</td><td>SCCs</td></tr>
+<tr><td>Cloudflare, Inc. (USA)</td><td>Websites, desktop.tamma.dev and its database, Tamma AI Lite, the phone relay, network and DDoS protection</td><td>Global network</td><td>EU-US Data Privacy Framework; SCCs</td></tr>
+<tr><td>Hetzner Online GmbH (Germany)</td><td>Servers for Tamma AI</td><td>EU</td><td>None needed (EU)</td></tr>
+<tr><td>Stripe Payments Europe Ltd / Stripe, Inc.</td><td>Payments, subscriptions, invoices (only if you pay)</td><td>EU and USA</td><td>DPF; SCCs</td></tr>
+<tr><td>Resend, Inc. (USA)</td><td>Sending sign-in emails</td><td>USA</td><td>SCCs</td></tr>
+<tr><td>GitHub, Inc. (USA)</td><td>Sign-in with GitHub (optional); hosting of app downloads</td><td>USA</td><td>DPF; SCCs</td></tr>
+<tr><td>Google LLC (USA)</td><td>Sign-in with Google (optional)</td><td>USA</td><td>DPF; SCCs</td></tr>
 </tbody>
 </table>
 </main>
-<footer class="legal-footer"><a href="/">tamma.dev</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/dpa">DPA</a></footer>
+<footer class="legal-footer"><a href="/">tamma.dev</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
 </body>
 </html>

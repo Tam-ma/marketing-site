@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Marketing / "Coming Soon" site for **Tamma** ("the autonomous development platform that maintains itself"), deployed on Cloudflare. Vanilla HTML/CSS frontend in `public/`, TypeScript edge code for an email-signup API backed by Cloudflare KV. No frontend framework, no build step for the HTML — pages are hand-authored and served as static assets.
+Marketing / "Coming Soon" site for **Tamma** ("the autonomous development platform that maintains itself"), deployed on Cloudflare. Vanilla HTML/CSS frontend in `public/`, served by a tiny TypeScript Worker. **The site collects no personal data**: no mailing list, no forms, no analytics, no KV/D1. No frontend framework, no build step for the HTML — pages are hand-authored and served as static assets.
 
 This directory was **subtree-split out of the `meywd/tamma` monorepo**. Paths like `../LICENSE` and `../docs/stories/1-12-initial-marketing-website.md` (referenced in `package.json` and `README.md`) point at the old monorepo root and do **not** resolve here. Don't trust relative `../` references.
 
@@ -13,39 +13,26 @@ This directory was **subtree-split out of the `meywd/tamma` monorepo**. Paths li
 ```bash
 npm run build        # tsx scripts/generate-sitemap.ts && tsc  — regenerate sitemap, then TYPECHECK
 npm run dev          # wrangler dev — local server (Worker entry src/index.ts)
-npm run deploy:prod  # wrangler deploy --env production  — deploys the WORKER
-npm run preview      # wrangler deploy --env preview
 npm run logs         # wrangler tail — live production logs
-npm run kv:list      # list signup KV keys (binding=SIGNUPS)
 ```
 
-- `npm test` runs the mailing-list tests (node:test via tsx). There is no linter; `npm run validate*` are `echo` placeholders. `tsc` (via `npm run build`) is the typecheck — `outDir` is `dist/` but nothing serves `dist/`, so in practice `tsc` is a typecheck. tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, full `strict`); unused vars/params will fail the build.
-- To typecheck without regenerating the sitemap, run `npx tsc` directly.
+- There are no tests. `tsc` (via `npm run build`, or `npx tsc --noEmit`) is the typecheck; tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`).
+- CI (`.github/workflows/ci.yml`) typechecks and fails if a public page loads third-party fonts/trackers or adds a form that collects data.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs `npx wrangler deploy` on push to `main`: the **Worker** in `src/index.ts` is live. It serves `public/` via `[assets]`, redirects `/github/callback`, and handles `/signup` and `/api/unsubscribe`. A daily cron runs the mailing-list retention sweep.
+`.github/workflows/deploy.yml` runs `npx wrangler deploy` on push to `main` with the org Cloudflare secrets. The Worker (`src/index.ts`) serves `public/` via `[assets]` and redirects `/github/callback`. Per-request invocation logs are off (`[observability.logs] invocation_logs = false`).
 
-`functions/signup.ts` (Pages Function) is not deployed; it is a thin wrapper over `src/signup.ts`, so the two can't drift.
+The deploy also runs "Delete the retired mailing-list store": the old `SIGNUPS` KV namespace is emptied and deleted (logs counts only). It is idempotent and can be removed once a run reports nothing found.
 
-## Mailing list (privacy rules — keep them)
+## Privacy rules (keep them)
 
-All logic is in `src/signup.ts`, tested by `npm test` (`test/signup.test.ts`).
-
-- Store only: email, sign-up time, consent record (exact text, version, time, source), unsubscribe-token **hash**, expiry. **Never** store or log IP addresses, user agents, or emails in logs.
-- Consent wording lives in `CONSENT_TEXT`/`CONSENT_VERSION` and must match the checkbox label in `public/index.html`; bump the version (in both) whenever the wording changes.
-- Every record expires after `SIGNUP_RETENTION_DAYS` (wrangler.toml). The cron also migrates legacy records (drops `ip`/`userAgent`).
-- `/api/unsubscribe`: GET never deletes (redirects to the `/unsubscribe` page, `public/unsubscribe.html`); POST deletes, RFC 8058 one-click with `?e=&t=`. Keep endpoints off paths that match a static asset (assets are served first).
-
-KV key conventions (binding `SIGNUPS`): `email:<normalized-email>` (JSON record), `ratelimit:<scope>:<salted ip hash>` (counter, 1h TTL).
-
-## Legal pages
-
-`public/privacy.html`, `terms.html`, `dpa.html`, `subprocessors.html` (style: `legal.css`) are drafts pending legal review. `{{PLACEHOLDERS}}` are owner decisions; `<!-- LEGAL REVIEW -->` comments mark spots for counsel. The privacy policy at `tamma.dev/privacy` is the single policy for all Tamma products.
+- No mailing list (owner decision, 2026-12-01). Don't add forms, email capture, analytics or third-party requests (fonts, CDNs, trackers): they send visitors' IPs to third parties and would need the privacy policy changed first.
+- Legal pages: `public/privacy.html`, `terms.html`, `subprocessors.html` (style: `legal.css`) are drafts pending legal review (`noindex` until final). `{{PLACEHOLDERS}}` are owner decisions; `<!-- LEGAL REVIEW -->` comments mark spots for counsel. `tamma.dev/privacy` is the single policy for Tamma Desktop, Tamma AI, desktop.tamma.dev and the websites. Tamma SaaS is not offered yet and will get its own terms.
 
 ## Frontend (`public/`)
 
-- `index.html` is the live landing page. Its "Notify me" form POSTs to `/signup` with an explicit consent checkbox.
+- `index.html` is the live landing page. The "Tamma SaaS · Coming soon" card has no form.
 - Fonts are self-hosted in `public/fonts/` (OFL). Do not add Google Fonts or other third-party requests: they send visitors' IPs to third parties.
 - Sibling `redesign-*.html`, `*-badges.html`, `*-logos.html`, `golden-stamps.html`, etc. are design prototypes/explorations, not routed pages. Don't assume edits there affect the live site.
 - The explainer video is hosted on Bunny.net Stream and embedded via iframe using the `padding-bottom: 56.25%` aspect-ratio trick. Per README: do **not** put `display: grid` on the iframe's parent — it breaks iframe sizing.

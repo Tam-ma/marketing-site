@@ -68,7 +68,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Resolve SIGNUPS KV namespace and deploy Worker
+      - name: Configure routes and deploy Worker
         if: steps.creds.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -82,27 +82,8 @@ jobs:
         run: |
           set -euo pipefail
           node -e '
-            const { execFileSync } = require("node:child_process");
             const fs = require("node:fs");
-
-            const wantedTitles = ["tamma-marketing-site-SIGNUPS", "SIGNUPS"];
-            const listNamespaces = () =>
-              JSON.parse(execFileSync("npx", ["wrangler", "kv", "namespace", "list"], { encoding: "utf8" }));
-
-            let list = listNamespaces();
-            let ns = list.find((n) => wantedTitles.includes(n.title));
-            if (!ns) {
-              console.log("SIGNUPS KV namespace not found; creating it...");
-              execFileSync("npx", ["wrangler", "kv", "namespace", "create", "SIGNUPS"], { stdio: "inherit" });
-              list = listNamespaces();
-              ns = list.find((n) => wantedTitles.includes(n.title) || n.title.endsWith("-SIGNUPS"));
-            }
-            if (!ns || !ns.id) throw new Error("Unable to resolve SIGNUPS KV namespace ID");
-            console.log(`Resolved KV namespace "${ns.title}" (${ns.id})`);
-
             let toml = fs.readFileSync("wrangler.toml", "utf8");
-            toml = toml.replace("REPLACE_WITH_KV_ID", ns.id);
-
             const primary = (process.env.PRIMARY_DOMAIN || "").trim();
             const www = (process.env.WWW_DOMAIN || "").trim();
             if (process.env.DEPLOY_ENV === "production" && primary) {
@@ -122,3 +103,44 @@ jobs:
             fs.writeFileSync("wrangler.toml", toml);
           '
           npx wrangler deploy
+
+      # There is no mailing list any more (owner decision, 2026-12-01). Once the
+      # Worker above is live without the KV binding, delete every stored sign-up
+      # and the namespace itself. Idempotent: later deploys find nothing.
+      # Logs counts only, never keys (keys are email addresses).
+      - name: Delete the retired mailing-list store
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const os = require("node:os");
+            const path = require("node:path");
+            const w = (args) => execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+            const titles = ["tamma-marketing-site-SIGNUPS", "SIGNUPS", "tamma-marketing-site-SIGNUPS_preview", "SIGNUPS_preview"];
+            const all = JSON.parse(w(["kv", "namespace", "list"]));
+            const targets = all.filter((n) => titles.includes(n.title));
+            if (targets.length === 0) { console.log("No mailing-list store found; nothing to delete."); process.exit(0); }
+            for (const ns of targets) {
+              const keys = JSON.parse(w(["kv", "key", "list", "--namespace-id", ns.id, "--remote"])).map((k) => k.name);
+              const emails = keys.filter((k) => k.startsWith("email:")).length;
+              console.log(`Namespace ${ns.title}: ${keys.length} keys (${emails} sign-ups).`);
+              if (keys.length > 0) {
+                const dir = fs.mkdtempSync(path.join(os.tmpdir(), "purge-"));
+                const file = path.join(dir, "keys.json");
+                fs.writeFileSync(file, JSON.stringify(keys));
+                w(["kv", "bulk", "delete", file, "--namespace-id", ns.id, "--remote", "--force"]);
+                fs.rmSync(dir, { recursive: true, force: true });
+                const left = JSON.parse(w(["kv", "key", "list", "--namespace-id", ns.id, "--remote"])).length;
+                if (left !== 0) throw new Error(`${left} keys still present in ${ns.title}`);
+              }
+              w(["kv", "namespace", "delete", "--namespace-id", ns.id, "--skip-confirmation"]);
+              console.log(`Deleted ${emails} sign-ups and the namespace ${ns.title}.`);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Deleted ${emails} mailing-list sign-ups (${keys.length} keys) and the KV namespace ${ns.title}.\n`);
+            }
+          '

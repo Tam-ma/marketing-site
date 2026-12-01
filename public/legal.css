@@ -1,4 +1,4 @@
-/* Shared style for legal pages (privacy, terms, DPA, sub-processors). */
+/* Shared style for legal pages (privacy, terms, sub-processors). */
 *, *::before, *::after { box-sizing: border-box; }
 body {
     margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif;

@@ -1,30 +1,21 @@
 # Wrangler configuration for Tamma Marketing Site (Cloudflare Workers + Static Assets).
-# No account_id or live KV namespace IDs are committed; CI resolves or creates
-# the SIGNUPS KV namespace on the target Cloudflare account at deploy time.
+# No account_id is committed; CI deploys with the org's Cloudflare secrets.
+# The site stores no personal data: no KV, no D1, no mailing list.
 
 name = "tamma-marketing-site"
 main = "src/index.ts"
 compatibility_date = "2025-11-01"
 workers_dev = true
 
-[[kv_namespaces]]
-binding = "SIGNUPS"
-id = "REPLACE_WITH_KV_ID"
-
 [vars]
 ENVIRONMENT = "production"
-# Mailing-list retention: each signup is deleted this many days after it was
-# made (also stated in the privacy policy). LEGAL REVIEW: confirm the period.
-SIGNUP_RETENTION_DAYS = "730"
-# Optional secret: `wrangler secret put RATE_LIMIT_SALT` salts the 1-hour
-# rate-limit hash of the visitor IP. IPs themselves are never stored.
-
-# Daily retention sweep for the mailing list (see src/signup.ts).
-[triggers]
-crons = ["23 3 * * *"]
 
 [assets]
 directory = "./public"
 
 [observability]
 enabled = true
+
+# Do not keep a per-request log (it would hold visitors' IP-derived data and URLs).
+[observability.logs]
+invocation_logs = false

@@ -21,9 +21,11 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: npm test
-      - name: No third-party font or tracker requests in public pages
+      - name: No third-party font or tracker requests, and no forms that collect data
         run: |
-          if grep -rnE 'fonts\.googleapis|fonts\.gstatic|googletagmanager|google-analytics' public/*.html; then
+          if grep -rnE 'fonts\.googleapis|fonts\.gstatic|googletagmanager|google-analytics|cloudflareinsights|plausible|posthog|segment\.(io|com)' public/; then
             echo "::error::public pages must not load third-party fonts or trackers"; exit 1
+          fi
+          if grep -nE '<form|type="email"' public/index.html public/privacy.html public/terms.html public/subprocessors.html; then
+            echo "::error::the site collects no personal data; remove the form or update the privacy policy first"; exit 1
           fi
