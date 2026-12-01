@@ -43,13 +43,22 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <ul>
     <li>The app runs on your computer. Your code, diffs and what your AI tools write stay on your computer.</li>
     <li><strong>There is no Tamma AI key.</strong> Tamma Desktop always uses your own AI accounts and keys, and calls the AI providers directly from your computer. What you send to those providers is between you and them, under your own contract with each. That includes providers based outside the EU, such as in the United States or China; which ones you use is your choice.</li>
-    <li>The optional relay that connects your phone to your computer passes end-to-end encrypted messages. It can see only timing, sizes, network addresses and random routing ids for your computer, phone and each message (see the <a href="https://github.com/Tam-ma/tamma-desktop/blob/main/apps/relay/PRIVACY.md">relay privacy statement</a>).</li>
+    <li>The optional phone relay is described below.</li>
 </ul>
+
+<h3>Phone relay (Saqr)</h3>
+<p>If you pair a phone with Tamma Desktop, the Saqr relay passes messages between them. Messages are end-to-end encrypted on your devices; the relay cannot read them, and its code has no way to decrypt them. To route traffic, the relay sees:</p>
+<ul>
+    <li>random routing ids for your computer, each paired device, each command and each message, and the public key fingerprints used to check a device's proof;</li>
+    <li>the size, timing and type of each encrypted message (for example command, response or pairing), and counts of messages and bytes;</li>
+    <li>when your devices connect and disconnect, and the IP address they connect from. The IP address is used only as a key for abuse limits; the relay does not log or store it.</li>
+</ul>
+<p>It keeps encrypted messages for a device that is offline for at most 24 hours, then deletes them. Delivered messages are deleted as soon as they are acknowledged. Small delivery receipts are kept for up to 24 hours, and expiry or refusal receipts for at most 7 days. The list of devices paired with your computer (random ids and key fingerprints) is kept until you unpair them. The relay's own logs hold only counters and fixed event names, never ids, addresses or message content. The relay runs on Cloudflare. See the <a href="https://github.com/Tam-ma/tamma-desktop/blob/main/apps/relay/PRIVACY.md">relay privacy statement</a>. Basis: contract.</p>
 
 <h3>Tamma AI</h3>
 <p>Only if you turn on Tamma AI and agree in the app, your computer sends it:</p>
 <ul>
-    <li><strong>your request:</strong> what you type or paste when you ask for work, with the first 256 characters as its title and up to 4,000 more characters as its summary, plus any labels you add. Before sending, the app replaces recognisable credentials (such as API keys and tokens) with <code>[REDACTED]</code> and your home folder's name with <code>~</code>;</li>
+    <li><strong>your request:</strong> what you type or paste when you ask for work, with the first 256 characters as its title and up to 4,000 more characters as its summary, plus any labels you add. Before sending, the app replaces recognisable credentials (such as API keys and tokens) with <code>[REDACTED]</code> and your home folder's name with <code>~</code>. If you schedule a Tamma AI run, the app stores the request on your computer and sends it again each time the run starts;</li>
     <li><strong>results:</strong> whether each step's tests, lint and review passed or failed;</li>
     <li><strong>fingerprints and sizes:</strong> the type, SHA-256 fingerprint and size of what each step produced, never its content;</li>
     <li><strong>step labels and failure reasons:</strong> short labels and reason codes from a fixed list;</li>
@@ -62,6 +71,14 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 
 <h3>Signing in</h3>
 <p>To connect Tamma Desktop to your account, the app and desktop.tamma.dev exchange a one-time device code, the device id and key fingerprint above, and the device name. After you approve the device, the app holds a short-lived seat token and a refresh token, and sends them with its requests to prove it is yours. desktop.tamma.dev knows your account email and the sign-in identity you used (see below). Tamma AI receives only the seat token, which carries random account and seat ids, not your email. Basis: contract.</p>
+
+<h3>Other services the app contacts</h3>
+<p>Tamma Desktop also contacts these services directly from your computer. They are not our sub-processors; each one's own privacy policy applies.</p>
+<ul>
+    <li><strong>GitHub Releases</strong> (github.com), to check for and download updates. GitHub sees your IP address and standard request details, which can include the app version.</li>
+    <li><strong>The Agent Client Protocol registry</strong> (cdn.agentclientprotocol.com), to fetch the public catalog of coding agents you can add. It sees your IP address. If you install an agent from the catalog, the app downloads it from that agent's own download site.</li>
+    <li><strong>TypeSafe</strong> (api.typesafe.ai), only if you turn on the experimental "Fast decisions" feature, accept its consent notice and enter your own TypeSafe API key. It is off by default. The app then sends TypeSafe only abstract fields from fixed lists (such as action types, your automation level, and counts and categories), never code, commands, file paths, issue text or your messages. TypeSafe also sees your IP address and your API key. This is under your own agreement with TypeSafe, like your AI providers.</li>
+</ul>
 
 <h3>Network addresses</h3>
 <p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. desktop.tamma.dev, the Tamma AI Lite service, the phone relay and these websites keep no per-request logs. Logs on the Tamma AI servers at Hetzner that may contain it are kept for at most 30 days. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
@@ -88,11 +105,11 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <table>
     <thead><tr><th>Provider</th><th>What for</th></tr></thead>
     <tbody>
-        <tr><td>Cloudflare, Inc.</td><td>Hosting of the websites, desktop.tamma.dev and its database, Tamma AI Lite, the relay, network security</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>Hosting of the websites, desktop.tamma.dev and its database, Tamma AI Lite, the Saqr phone relay, network security</td></tr>
         <tr><td>Hetzner Online GmbH</td><td>Servers for Tamma AI</td></tr>
         <tr><td>Stripe</td><td>Payments and invoices (only if you pay)</td></tr>
         <tr><td>Resend, Inc.</td><td>Sending sign-in emails</td></tr>
-        <tr><td>GitHub, Inc.</td><td>Sign-in with GitHub (if you choose it); hosting of app downloads</td></tr>
+        <tr><td>GitHub, Inc.</td><td>Sign-in with GitHub (if you choose it); hosting of app downloads and updates</td></tr>
         <tr><td>Google LLC</td><td>Sign-in with Google (if you choose it)</td></tr>
     </tbody>
 </table>
