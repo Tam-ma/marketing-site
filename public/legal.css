@@ -1,0 +1,24 @@
+/* Shared style for legal pages (privacy, terms, sub-processors). */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: #0b1120; color: #cbd5e1; line-height: 1.65; font-size: 1rem;
+}
+.legal { max-width: 46rem; margin: 0 auto; padding: 3rem 1rem 2rem; }
+.legal h1 { color: #f1f5f9; font-size: 2rem; margin: 0 0 0.25rem; }
+.legal h2 { color: #f1f5f9; font-size: 1.3rem; margin: 2.25rem 0 0.75rem; }
+.legal h3 { color: #e2e8f0; font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+.legal .meta { color: #64748b; font-size: 0.9rem; margin-top: 0; }
+.legal a { color: #38bdf8; }
+.legal ul, .legal ol { padding-left: 1.25rem; }
+.legal li { margin: 0.3rem 0; }
+.legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(56, 189, 248, 0.12); }
+.legal th { color: #e2e8f0; }
+.legal code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+.draft-banner {
+    background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.4); color: #fdba74;
+    border-radius: 10px; padding: 0.6rem 0.9rem; font-size: 0.9rem;
+}
+.legal-footer { text-align: center; padding: 2rem 1rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid rgba(56, 189, 248, 0.08); }
+.legal-footer a { color: #94a3b8; }

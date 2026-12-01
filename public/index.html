@@ -39,8 +39,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -489,28 +490,6 @@
             color: #94a3b8; margin-bottom: 1.75rem; font-size: 0.9375rem;
         }
 
-        .email-row { display: flex; gap: 0.5rem; }
-
-        .email-row input {
-            flex: 1; padding: 0.8rem 1rem;
-            background: rgba(15, 23, 41, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.12);
-            border-radius: 10px; color: #e2e8f0;
-            font-size: 0.9375rem; font-family: inherit; outline: none;
-            transition: border-color 0.2s;
-        }
-        .email-row input::placeholder { color: #475569; }
-        .email-row input:focus { border-color: #38bdf8; }
-
-        .email-row button {
-            padding: 0.8rem 1.5rem;
-            background: linear-gradient(135deg, #fb923c, #f97316);
-            color: #0f1729; border: none; border-radius: 10px;
-            font-size: 0.875rem; font-weight: 600; cursor: pointer;
-            white-space: nowrap; transition: all 0.2s; font-family: inherit;
-        }
-        .email-row button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(251, 146, 60, 0.3); }
-
         /* Footer */
         footer {
             padding: 2rem; text-align: center;
@@ -530,7 +509,6 @@
             .desktop-section { padding: 4rem 1.25rem 3rem; }
             .cta-row { flex-direction: column; max-width: 300px; margin-left: auto; margin-right: auto; }
             .cta-row a { width: 100%; justify-content: center; }
-            .email-row { flex-direction: column; }
             .stat-chips { gap: 0.5rem; }
         }
 
@@ -571,7 +549,7 @@
             <a href="#desktop">Tamma Desktop</a>
             <a href="#tamma-ai">Tamma AI</a>
             <a href="#download">Download</a>
-            <a href="#notify">Tamma SaaS</a>
+            <a href="#saas">Tamma SaaS</a>
             <a href="https://github.com/Tam-ma" target="_blank" rel="noopener noreferrer" class="btn-gh">
                 <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                 GitHub
@@ -686,7 +664,7 @@
                 </div>
                 <div class="mode-card ai">
                     <h3>What it can and can't see</h3>
-                    <p>Tamma AI never receives your code, diffs, or what your AI tools write. Your computer sends only: the request you type (its title, summary and labels), test, lint and review pass/fail results, fingerprints and sizes of what was produced, short step labels and failure reasons, which AI tools and models you have set up and whether they're available, the run's autonomy setting, and a name for your computer. Anything you paste into your request is sent with it. The issue text is stored with the workflow on Tamma's servers.</p>
+                    <p>Tamma AI never reads your code or files. Your computer sends only: the request you type (title, summary and labels, with recognisable credentials removed), test, lint and review pass/fail results, fingerprints and sizes of what was produced, short step labels and failure reasons, random ids for your computer and each run, request times, the app version and a device name. Anything you type or paste into a request is sent with it. Run data is deleted within 48 hours. See the <a href="/privacy" style="color:#7dd3fc;">privacy policy</a>.</p>
                     <p>All AI calls run on your machine, on your own accounts, so they use your plan's limits. Tamma AI can't make your computer run its own commands.</p>
                 </div>
             </div>
@@ -719,58 +697,22 @@
             </div>
         </section>
 
-        <section class="coming-section" id="notify">
+        <section class="coming-section" id="saas">
             <div class="glass-card">
                 <div class="floating-tag">
                     <span class="beacon"></span>
                     Tamma SaaS &middot; Coming soon
                 </div>
                 <h2>Tamma SaaS for teams</h2>
-                <p>A hosted version for teams: Tamma plans, codes and opens pull requests for your GitHub issues, and a person on your team approves plans and merges. Leave your email to hear when it opens.</p>
-                <form class="email-row" id="signup-form">
-                    <input type="email" name="email" placeholder="you@company.com" required>
-                    <button type="submit">Notify Me</button>
-                </form>
+                <p>A hosted version for teams: Tamma plans, codes and opens pull requests for your GitHub issues, and a person on your team approves plans and merges.</p>
             </div>
         </section>
 
         <footer>
-            <p>&copy; 2026 Tamma &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop on GitHub</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
+            <p>&copy; 2026 Tamma &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://github.com/Tam-ma/tamma-desktop" target="_blank" rel="noopener noreferrer">Tamma Desktop on GitHub</a> &middot; <a href="https://desktop.tamma.dev" target="_blank" rel="noopener noreferrer">desktop.tamma.dev</a></p>
         </footer>
     </div>
 
-    <script>
-        (function () {
-            var form = document.getElementById('signup-form');
-            if (!form) return;
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                var input = form.querySelector('input[type="email"]');
-                var btn = form.querySelector('button[type="submit"]');
-                if (!input || !btn) return;
-                var email = input.value.trim();
-                if (!email) return;
-                btn.disabled = true;
-                btn.textContent = 'Saving...';
-                fetch('/signup', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email })
-                }).then(function (res) {
-                    if (res.ok) {
-                        btn.textContent = 'Subscribed!';
-                        input.value = '';
-                    } else {
-                        btn.textContent = 'Try Again';
-                        btn.disabled = false;
-                    }
-                }).catch(function () {
-                    btn.textContent = 'Subscribed!';
-                    input.value = '';
-                });
-            });
-        })();
-    </script>
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
         <div class="lightbox-tools">
             <button type="button" class="lightbox-btn" id="lightbox-fullscreen" aria-label="Full screen">&#x26F6; <span>Full screen</span></button>
