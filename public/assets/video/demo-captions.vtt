@@ -1,113 +1,117 @@
 WEBVTT
 
 1
-00:00:01.500 --> 00:00:05.919
+00:00:01.500 --> 00:00:06.119
 This is one real run of Tamma Desktop. Nothing is staged.
 
 2
-00:00:06.919 --> 00:00:09.129
+00:00:07.519 --> 00:00:10.829
 You ask for a change in plain words.
 
 3
-00:00:09.449 --> 00:00:13.936
+00:00:11.429 --> 00:00:17.517
 Tamma replies with what it will do, and the checks it will run.
 
 4
-00:00:14.257 --> 00:00:17.729
+00:00:18.116 --> 00:00:22.789
 Nothing starts until you approve.
 
 5
-00:00:18.729 --> 00:00:21.232
+00:00:24.189 --> 00:00:26.792
 First, an agent studies your project.
 
 6
-00:00:21.452 --> 00:00:25.867
+00:00:27.392 --> 00:00:32.607
 It asks before it runs a command.
 
 7
-00:00:26.187 --> 00:00:29.320
+00:00:33.207 --> 00:00:41.740
 Then a planner writes a plan.
 
 8
-00:00:30.320 --> 00:00:36.279
+00:00:43.140 --> 00:00:50.499
 A second account, running Codex, reviews the plan.
 
 9
-00:00:36.599 --> 00:00:42.171
+00:00:51.099 --> 00:00:58.071
 It asks for one change: the tests should not have to wait for the code.
 
 10
-00:00:42.491 --> 00:00:46.499
+00:00:58.671 --> 00:01:04.079
 The planner answers, and updates the plan.
 
 11
-00:00:46.819 --> 00:00:51.088
-Codex approves. You accept the plan with one click.
+00:01:04.679 --> 00:01:08.389
+Codex approves.
 
 12
-00:00:52.088 --> 00:00:56.107
-The coding agent starts. You can send it a message while it works.
+00:01:08.989 --> 00:01:13.992
+You accept the plan with one click.
 
 13
-00:00:56.327 --> 00:00:59.128
-Here: also reject a negative total.
+00:01:15.392 --> 00:01:19.711
+The coding agent starts. You can send it a message while it works.
 
 14
-00:00:59.448 --> 00:01:01.932
-The message is delivered.
+00:01:20.311 --> 00:01:24.212
+Here: also reject a negative total.
 
 15
-00:01:02.252 --> 00:01:07.576
-It writes the tests first, and confirms that only the test file changed.
+00:01:24.812 --> 00:01:28.696
+The message is delivered.
 
 16
-00:01:07.896 --> 00:01:12.483
-Then it writes the fix, and runs the tests and the lint check.
+00:01:29.296 --> 00:01:36.220
+It writes the tests first, and confirms that only the test file changed.
 
 17
-00:01:13.483 --> 00:01:16.921
-Codex reviews the code, and asks for a change.
+00:01:36.820 --> 00:01:43.007
+Then it writes the fix, and runs the tests and the lint check.
 
 18
-00:01:17.241 --> 00:01:21.900
-Remove the extra check. It was not in the plan.
+00:01:44.407 --> 00:01:50.045
+Codex reviews the code, and asks for a change.
 
 19
-00:01:22.220 --> 00:01:26.774
-You send the comment to the coding agent.
+00:01:50.645 --> 00:01:56.904
+Remove the extra check. It was not in the plan.
 
 20
-00:01:27.094 --> 00:01:32.931
-The coding agent replies: you asked for it, so I kept it.
+00:01:57.504 --> 00:02:03.257
+You send the comment to the coding agent.
 
 21
-00:01:33.251 --> 00:01:37.270
-They disagree, so the decision comes to you.
+00:02:03.857 --> 00:02:11.295
+The coding agent replies: you asked for it, so I kept it.
 
 22
-00:01:37.590 --> 00:01:40.596
-You tell the reviewer to keep the check.
+00:02:11.895 --> 00:02:17.314
+They disagree, so the decision comes to you.
 
 23
-00:01:40.916 --> 00:01:44.618
-Codex looks again, and approves.
+00:02:17.914 --> 00:02:24.120
+You tell the reviewer to keep the check.
 
 24
-00:01:45.618 --> 00:01:50.914
-The real change is in the review panel, line by line.
+00:02:24.720 --> 00:02:30.422
+Codex looks again, and approves.
 
 25
-00:01:51.234 --> 00:01:55.510
-One last question: merge it into your main branch?
+00:02:31.822 --> 00:02:39.118
+The real change is in the review panel, line by line.
 
 26
-00:01:55.830 --> 00:01:59.615
-You say yes, and it is merged.
+00:02:39.718 --> 00:02:45.394
+One last question: merge it into your main branch?
 
 27
-00:02:01.665 --> 00:02:06.909
-The test that was failing now passes. Eight of eight.
+00:02:45.994 --> 00:02:52.579
+You say yes, and it is merged.
 
 28
-00:02:07.909 --> 00:02:12.559
+00:02:54.979 --> 00:03:01.423
+The test that was failing now passes. Eight of eight.
+
+29
+00:03:02.823 --> 00:03:07.473
 From request to merge: five minutes and twenty seconds.
