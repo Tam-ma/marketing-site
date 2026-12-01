@@ -19,7 +19,7 @@
      {{LOG_RETENTION}}, {{SUPERVISORY_AUTHORITY}}. -->
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 0.2 (draft) · Effective {{EFFECTIVE_DATE}}</p>
+<p class="meta">Version 0.3 (draft) · Effective {{EFFECTIVE_DATE}}</p>
 
 <p>This policy explains what personal data Tamma collects, why, who we share it with, how long we keep it, and the rights you have. It covers:</p>
 <ul>
@@ -43,21 +43,29 @@ Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}
 <ul>
     <li>The app runs on your computer. Your code, diffs and what your AI tools write stay on your computer.</li>
     <li><strong>There is no Tamma AI key.</strong> Tamma Desktop always uses your own AI accounts and keys, and calls the AI providers directly from your computer. What you send to those providers is between you and them, under your own contract with each. That includes providers based outside the EU, such as in the United States or China; which ones you use is your choice.</li>
-    <li>The optional relay that connects your phone to your computer passes end-to-end encrypted messages. It can see only timing, sizes and network addresses (see the <a href="https://github.com/Tam-ma/tamma-desktop/blob/main/apps/relay/PRIVACY.md">relay privacy statement</a>).</li>
+    <li>The optional relay that connects your phone to your computer passes end-to-end encrypted messages. It can see only timing, sizes, network addresses and random routing ids for your computer, phone and each message (see the <a href="https://github.com/Tam-ma/tamma-desktop/blob/main/apps/relay/PRIVACY.md">relay privacy statement</a>).</li>
 </ul>
 
 <h3>Tamma AI</h3>
-<p>Only if you turn on Tamma AI, your computer sends it:</p>
+<p>Only if you turn on Tamma AI and agree in the app, your computer sends it:</p>
 <ul>
-    <li>the request title, summary and labels (anything you paste into a request is sent with it);</li>
-    <li>pass/fail results of tests, lint and reviews;</li>
-    <li>fingerprints and sizes of what was produced;</li>
-    <li>short step labels and failure reasons;</li>
-    <li>the list of AI tools and models you have set up;</li>
-    <li>the run's autonomy setting;</li>
-    <li>a name for your computer.</li>
+    <li><strong>your request:</strong> what you type or paste when you ask for work, with the first 256 characters as its title and up to 4,000 more characters as its summary, plus any labels you add. Before sending, the app replaces recognisable credentials (such as API keys and tokens) with <code>[REDACTED]</code> and your home folder's name with <code>~</code>;</li>
+    <li><strong>results:</strong> whether each step's tests, lint and review passed or failed;</li>
+    <li><strong>fingerprints and sizes:</strong> the type, SHA-256 fingerprint and size of what each step produced, never its content;</li>
+    <li><strong>step labels and failure reasons:</strong> short labels and reason codes from a fixed list;</li>
+    <li><strong>random identifiers:</strong> an id for your computer, its signing public key and that key's fingerprint, ids for each request and run, and the name of the playbook used. These are not linked to your name inside Tamma AI;</li>
+    <li><strong>timestamps:</strong> the exact time of each request, used to reject replayed requests;</li>
+    <li><strong>the app version</strong>, used to tell you when an update is required;</li>
+    <li><strong>a device name:</strong> "Tamma Desktop", unless you give the device another name from the command line.</li>
 </ul>
-<p><strong>Tamma AI never receives your code.</strong> Basis: contract.</p>
+<p><strong>Tamma AI never reads your code or files.</strong> It never receives your repository, files, diffs, the output of your AI tools, file paths or your computer's name. Anything you type or paste into a request is sent with it. Basis: contract.</p>
+
+<h3>Signing in</h3>
+<p>To connect Tamma Desktop to your account, the app and desktop.tamma.dev exchange a one-time device code, the device id and key fingerprint above, and the device name. After you approve the device, the app holds a short-lived seat token and a refresh token, and sends them with its requests to prove it is yours. desktop.tamma.dev knows your account email and the sign-in identity you used (see below). Tamma AI receives only the seat token, which carries random account and seat ids, not your email. Basis: contract.</p>
+
+<h3>Network addresses</h3>
+<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. Service logs that may contain it are kept for {{LOG_RETENTION}}. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
+<!-- LEGAL REVIEW: confirm log retention for desktop.tamma.dev, Tamma AI (Cloudflare and Hetzner) and the relay. Keep the "Tamma AI" list identical to the in-app notice (tamma-desktop). -->
 
 <h3>Accounts (desktop.tamma.dev)</h3>
 <ul>
