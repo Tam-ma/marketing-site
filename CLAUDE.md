@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Marketing / "Coming Soon" site for **Tamma** ("the autonomous development platform that maintains itself"), deployed on Cloudflare. Vanilla HTML/CSS frontend in `public/`, TypeScript edge code for an email-signup API backed by Cloudflare KV. No frontend framework, no build step for the HTML — pages are hand-authored and served as static assets.
+Marketing / "Coming Soon" site for **Tamma** ("the autonomous development platform that maintains itself"), deployed on Cloudflare. Vanilla HTML/CSS frontend in `public/`, served by a tiny TypeScript Worker. **The site collects no personal data**: no mailing list, no forms, no analytics, no KV/D1. No frontend framework, no build step for the HTML — pages are hand-authored and served as static assets.
 
 This directory was **subtree-split out of the `meywd/tamma` monorepo**. Paths like `../LICENSE` and `../docs/stories/1-12-initial-marketing-website.md` (referenced in `package.json` and `README.md`) point at the old monorepo root and do **not** resolve here. Don't trust relative `../` references.
 
@@ -13,38 +13,27 @@ This directory was **subtree-split out of the `meywd/tamma` monorepo**. Paths li
 ```bash
 npm run build        # tsx scripts/generate-sitemap.ts && tsc  — regenerate sitemap, then TYPECHECK
 npm run dev          # wrangler dev — local server (Worker entry src/index.ts)
-npm run deploy:prod  # wrangler deploy --env production  — deploys the WORKER
-npm run preview      # wrangler deploy --env preview
 npm run logs         # wrangler tail — live production logs
-npm run kv:list      # list signup KV keys (binding=SIGNUPS)
 ```
 
-- **There is no test runner and no linter.** `npm run validate*` are `echo` placeholders, not real checks. `tsc` (via `npm run build`) is the only automated gate — `outDir` is `dist/` but nothing serves `dist/`, so in practice `tsc` is a typecheck. tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, full `strict`); unused vars/params will fail the build.
-- To typecheck without regenerating the sitemap, run `npx tsc` directly.
+- There are no tests. `tsc` (via `npm run build`, or `npx tsc --noEmit`) is the typecheck; tsconfig is strict (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`).
+- CI (`.github/workflows/ci.yml`) typechecks and fails if a public page loads third-party fonts/trackers or adds a form that collects data.
 
-## Deployment — two models, and they disagree
+## Deployment
 
-Be deliberate about which path you're touching:
+`.github/workflows/deploy.yml` runs `npx wrangler deploy` on push to `main` with the org Cloudflare secrets. The Worker (`src/index.ts`) serves `public/` via `[assets]` and redirects `/github/callback`. Per-request invocation logs are off (`[observability.logs] invocation_logs = false`).
 
-1. **Worker model** (`wrangler.toml` → `main = "src/index.ts"`): used by `npm run deploy*`, `npm run dev`, and `wrangler tail`. The Worker serves `public/` via `[assets]`, redirects `/github/callback` → `https://api.tamma.dev/...`, and handles `POST /signup` inline.
-2. **Pages model** (`.github/workflows/deploy.yml`): on push to `main`, CI runs `wrangler pages deploy public --project-name=tamma-marketing-site`. This deploys **only the `public/` directory as static files** — it does *not* bundle `src/index.ts`, and because only `public` is passed it does not pick up the root `functions/` directory either.
+The deploy also runs "Delete the retired mailing-list store": the old `SIGNUPS` KV namespace is emptied and deleted (logs counts only). It is idempotent and can be removed once a run reports nothing found.
 
-Consequence: **`functions/signup.ts` is not reached by the current CI deploy, and `src/index.ts` is not run by it.** If you change signup behaviour, confirm with the user which target is actually live before assuming your change ships. The KV namespace IDs in `wrangler.toml` are placeholders except production (`1a777a77...`).
+## Privacy rules (keep them)
 
-## Signup logic is duplicated and has drifted
-
-The same flow — email regex validation, normalize (trim+lowercase), 5-signups-per-hour-per-IP rate limit via KV TTL, store under `email:<addr>`, silently succeed on duplicates to avoid enumeration — exists in **both**:
-
-- `src/index.ts` — `handleSignup()`, the Worker path.
-- `functions/signup.ts` — `onRequestPost` / `onRequestOptions`, the Pages Function path.
-
-They are not shared code and have already diverged (the Pages version increments the rate-limit counter before storage and on duplicate hits to harden against enumeration; the Worker version does not). **If you fix or change signup behaviour, apply it to both files** unless the user confirms one is dead.
-
-KV key conventions (binding `SIGNUPS`): `email:<normalized-email>` (signup record, JSON), `ratelimit:<ip>` (counter, 1h TTL).
+- No mailing list (owner decision, 2026-12-01). Don't add forms, email capture, analytics or third-party requests (fonts, CDNs, trackers): they send visitors' IPs to third parties and would need the privacy policy changed first.
+- Legal pages: `public/privacy.html`, `terms.html`, `subprocessors.html` (style: `legal.css`) are drafts pending legal review (`noindex` until final). `{{PLACEHOLDERS}}` are owner decisions; `<!-- LEGAL REVIEW -->` comments mark spots for counsel. `tamma.dev/privacy` is the single policy for Tamma Desktop, Tamma AI, desktop.tamma.dev and the websites. Tamma SaaS is not offered yet and will get its own terms.
 
 ## Frontend (`public/`)
 
-- `index.html` is the live landing page (Midnight Ocean redesign, applied in commit `1d23738`). **Its email form is cosmetic** — `onsubmit` only flips the button text to "Subscribed!" and clears the input; it does **not** POST to `/signup`. Wiring it to the backend is unfinished work, not a bug to silently "fix" without asking.
+- `index.html` is the live landing page. The "Tamma SaaS · Coming soon" card has no form.
+- Fonts are self-hosted in `public/fonts/` (OFL). Do not add Google Fonts or other third-party requests: they send visitors' IPs to third parties.
 - Sibling `redesign-*.html`, `*-badges.html`, `*-logos.html`, `golden-stamps.html`, etc. are design prototypes/explorations, not routed pages. Don't assume edits there affect the live site.
 - The explainer video is hosted on Bunny.net Stream and embedded via iframe using the `padding-bottom: 56.25%` aspect-ratio trick. Per README: do **not** put `display: grid` on the iframe's parent — it breaks iframe sizing.
 
@@ -55,4 +44,4 @@ KV key conventions (binding `SIGNUPS`): `email:<normalized-email>` (signup recor
 
 ## Notes
 
-- The numerous `*_SUMMARY.md` / `*_GUIDE.md` / `QUICK*.md` files at the root are historical design/implementation write-ups. Treat them as background, not as current source of truth — verify against the actual files (e.g. README describes a working signup form and analytics that the live `index.html` doesn't currently have).
+- The numerous `*_SUMMARY.md` / `*_GUIDE.md` / `QUICK*.md` files at the root are historical design/implementation write-ups. Treat them as background, not as current source of truth — verify against the actual files (there is no signup form, mailing list or analytics; the README is current).

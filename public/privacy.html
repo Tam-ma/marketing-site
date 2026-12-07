@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Privacy Policy — Tamma</title>
+    <meta name="description" content="How Tamma collects, uses, shares and protects personal data, and the rights you have.">
+    <link rel="canonical" href="https://tamma.dev/privacy">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+<main class="legal">
+<p class="draft-banner">Draft — pending legal review. Items in {{BRACES}} are still to be decided by the company.</p>
+<!-- LEGAL REVIEW: whole document. Placeholders: {{CONTROLLER_ADDRESS}}, {{PRIVACY_EMAIL}},
+     {{EU_REPRESENTATIVE}}, {{UK_REPRESENTATIVE}}, {{EFFECTIVE_DATE}}, {{BILLING_RETENTION}},
+     {{SUPERVISORY_AUTHORITY}}. -->
+
+<h1>Privacy Policy</h1>
+<p class="meta">Version 0.3 (draft) · Effective {{EFFECTIVE_DATE}}</p>
+
+<p>This policy explains what personal data Tamma collects, why, who we share it with, how long we keep it, and the rights you have. It covers:</p>
+<ul>
+    <li><strong>Tamma Desktop</strong>, the app on your computer;</li>
+    <li><strong>Tamma AI</strong>, the optional service Tamma Desktop can use to plan and check its work;</li>
+    <li><strong>desktop.tamma.dev</strong>, where you sign in, connect devices and manage your plan;</li>
+    <li><strong>tamma.dev</strong> and <strong>wiki.tamma.dev</strong>, our website and documentation.</li>
+</ul>
+<p><strong>Tamma SaaS</strong>, the hosted service for teams, is not offered yet. It will have its own terms and privacy notice before it opens.</p>
+
+<h2 id="who">1. Who we are</h2>
+<p>The controller of your personal data is <strong>Hamza Labs</strong>, {{CONTROLLER_ADDRESS}} ("Tamma", "we").
+Contact us about privacy at <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}</a>.</p>
+<p>EU representative (GDPR Art. 27): {{EU_REPRESENTATIVE}}. UK representative (UK GDPR Art. 27): {{UK_REPRESENTATIVE}}.
+<!-- LEGAL REVIEW: representatives are needed only if the controller has no establishment in the EU / UK. --></p>
+
+<h2 id="what">2. What we collect, why, and our legal basis</h2>
+<p>"Legal basis" is the reason the law allows us to use the data: <em>contract</em> (we need it to give you the service you asked for), <em>legitimate interests</em> (security, preventing abuse and running the service, where your rights don't outweigh them) or <em>legal obligation</em> (for example tax law).</p>
+
+<h3>Tamma Desktop app</h3>
+<ul>
+    <li>The app runs on your computer. Your code, diffs and what your AI tools write stay on your computer.</li>
+    <li><strong>There is no Tamma AI key.</strong> Tamma Desktop always uses your own AI accounts and keys, and calls the AI providers directly from your computer. What you send to those providers is between you and them, under your own contract with each. That includes providers based outside the EU, such as in the United States or China; which ones you use is your choice.</li>
+    <li>The optional phone relay is described below.</li>
+</ul>
+
+<h3>Phone relay (Saqr)</h3>
+<p>If you pair a phone with Tamma Desktop, the Saqr relay passes messages between them. Messages are end-to-end encrypted on your devices; the relay cannot read them, and its code has no way to decrypt them. To route traffic, the relay sees:</p>
+<ul>
+    <li>random routing ids for your computer, each paired device, each command and each message, and the public key fingerprints used to check a device's proof;</li>
+    <li>the size, timing and type of each encrypted message (for example command, response or pairing), and counts of messages and bytes;</li>
+    <li>when your devices connect and disconnect, and the IP address they connect from. If abuse limits are turned on, the IP address is used only as their key; the relay does not log or store it;</li>
+    <li>if phone notifications are set up, an opaque wake code and a reference to your phone's push endpoint, which it passes to the push service to wake the app. Notification text is never sent.</li>
+</ul>
+<p>It keeps encrypted messages for a device that is offline for at most 24 hours, then deletes them. Delivered messages are deleted as soon as they are acknowledged. Small delivery receipts are kept for up to 24 hours, and expiry or refusal receipts for at most 7 days. The list of devices paired with your computer (random ids and key fingerprints) is kept while you use the relay. When you unpair a device, its id moves to a revocation list (the newest 256 per computer) so it can't reconnect. The relay's own logs hold only counters and fixed event names, never ids, addresses or message content. The relay runs on Cloudflare. See the <a href="https://github.com/Tam-ma/tamma-desktop/blob/main/apps/relay/PRIVACY.md">relay privacy statement</a>. Basis: contract.</p>
+
+<h3>Tamma AI</h3>
+<p>Only if you turn on Tamma AI and agree in the app, your computer sends it:</p>
+<ul>
+    <li><strong>your request:</strong> what you type or paste when you ask for work, with the first 256 characters as its title and up to 4,000 more characters as its summary, plus any labels you add. Before sending, the app replaces recognisable credentials (such as API keys and tokens) with <code>[REDACTED]</code>, always replaces your own home folder with <code>~</code>, and removes other people's user names from home-folder paths it recognises. If you schedule a Tamma AI run, the app stores the request on your computer and sends it again each time the run starts;</li>
+    <li><strong>results:</strong> whether each step's tests, lint and review passed or failed;</li>
+    <li><strong>fingerprints and sizes:</strong> the type, SHA-256 fingerprint and size of what each step produced, never its content;</li>
+    <li><strong>step labels and failure reasons:</strong> short labels and reason codes from a fixed list;</li>
+    <li><strong>random identifiers:</strong> an id for your computer, its signing public key and that key's fingerprint, ids for each request and run, and the name of the playbook used. These are not linked to your name inside Tamma AI;</li>
+    <li><strong>timestamps:</strong> the exact time of each request, used to reject replayed requests;</li>
+    <li><strong>the app version</strong>, used to tell you when an update is required;</li>
+    <li><strong>a device name:</strong> "Tamma Desktop", unless you give the device another name from the command line.</li>
+</ul>
+<p><strong>Tamma AI never reads your code or files.</strong> It never receives your repository, files, diffs, the output of your AI tools or your computer's name. Anything you type or paste into a request, including file paths, is sent with it after the clean-up described above. Basis: contract.</p>
+
+<h3>Signing in</h3>
+<p>To connect Tamma Desktop to your account, the app and desktop.tamma.dev exchange a one-time device code, the device id and key fingerprint above, and the device name. After you approve the device, the app holds a short-lived seat token and a refresh token, and sends them with its requests to prove it is yours. desktop.tamma.dev knows your account email and the sign-in identity you used (see below). Tamma AI receives only the seat token, which carries random account and seat ids, not your email. Basis: contract.</p>
+
+<h3>Other services the app contacts</h3>
+<p>Tamma Desktop also contacts these services directly from your computer. They are not our sub-processors; each one's own privacy policy applies.</p>
+<ul>
+    <li><strong>GitHub Releases</strong> (github.com), to check for and download updates. Checks run when you ask for one or from the tray menu. GitHub sees your IP address and standard request details, such as the updater's own version.</li>
+    <li><strong>The Agent Client Protocol registry</strong> (cdn.agentclientprotocol.com), to fetch the public catalog of coding agents you can add, when you open Settings and at most every 6 hours. It sees your IP address. The app only shows how to install an agent; you install it yourself from that agent's own source.</li>
+    <li><strong>Issue trackers and Git hosts you connect</strong>, such as GitHub, GitLab, Codeberg and Linear, and any sign-in pages of AI providers you connect. The app contacts them directly with your own credentials, under your own agreement with each.</li>
+    <li><strong>TypeSafe</strong> (api.typesafe.ai), only if you turn on the experimental "Fast decisions" feature, accept its consent notice and enter your own TypeSafe API key. It is off by default. The app then sends TypeSafe only abstract fields from fixed lists (such as action types, your automation level, and counts and categories), never code, commands, file paths, issue text or your messages. Separately, if you save a key and press "Check key" (which works even before you accept the consent notice), the app sends only the key, to confirm TypeSafe accepts it. TypeSafe also sees your IP address. TypeSafe is not our sub-processor: because you use your own key, this is under your own agreement with TypeSafe and its own terms, like your AI providers.</li>
+</ul>
+
+<h3>Network addresses</h3>
+<p>Like any internet service, Cloudflare and Hetzner see the IP address your computer connects from. They use it to deliver traffic and to limit abuse. We don't store it with your account. desktop.tamma.dev, the Tamma AI Lite service, the phone relay and these websites keep no per-request logs. Logs on the Tamma AI servers at Hetzner that may contain it are kept for about 30 days. The phone relay uses your IP address only to limit abuse and does not log it. Basis: legitimate interests.</p>
+<!-- LEGAL REVIEW: confirm log retention for desktop.tamma.dev, Tamma AI (Cloudflare and Hetzner) and the relay. Keep the "Tamma AI" list identical to the in-app notice (tamma-desktop). -->
+
+<h3>Accounts (desktop.tamma.dev)</h3>
+<ul>
+    <li><strong>Account:</strong> email address, display name and profile picture link. If you sign in with GitHub or Google, that provider's user id and email. Basis: contract.</li>
+    <li><strong>Devices:</strong> a device id, a public key fingerprint, the device name you approve, and when the device was last seen. Basis: contract.</li>
+    <li><strong>Plan and billing:</strong> your plan, beta access, and, if you pay, your Stripe customer and subscription ids and status. Card details go directly to Stripe; we never see them. Basis: contract and legal obligation.</li>
+    <li><strong>Sign-in security:</strong> a session cookie (strictly necessary). Sign-in links, sessions and device codes are stored only as hashes. A sign-in link's row also holds the email it was sent to, until the row is deleted, at most about 25 hours after the link expires. Basis: contract and legitimate interests.</li>
+</ul>
+
+<h3>Websites (tamma.dev, wiki.tamma.dev)</h3>
+<ul>
+    <li>We do not collect personal data on these sites. There are no forms, no mailing list, no analytics and no tracking cookies. Fonts are served from our own domain.</li>
+    <li>Our hosting provider, Cloudflare, handles the network connection and briefly processes your IP address to deliver the pages and protect against attacks.</li>
+</ul>
+
+<p>We do not use your data for advertising, we do not build profiles of you, and we make no decisions about you based solely on automated processing. We do not use your data to train AI models.</p>
+
+<h2 id="sharing">3. Who we share data with</h2>
+<p>We use these service providers ("sub-processors"). Each may process data only on our instructions, under a written contract. The current list is kept at <a href="/subprocessors">tamma.dev/subprocessors</a>.</p>
+<table>
+    <thead><tr><th>Provider</th><th>What for</th></tr></thead>
+    <tbody>
+        <tr><td>Cloudflare, Inc.</td><td>Hosting of the websites, desktop.tamma.dev and its database, Tamma AI Lite, the Saqr phone relay, storage of encrypted backups, a 30-day record of account deletions, network security</td></tr>
+        <tr><td>Hetzner Online GmbH</td><td>Servers for Tamma AI</td></tr>
+        <tr><td>Stripe</td><td>Payments and invoices (only if you pay)</td></tr>
+        <tr><td>Resend, Inc.</td><td>Sending sign-in emails</td></tr>
+        <tr><td>GitHub, Inc.</td><td>Sign-in with GitHub (if you choose it); hosting of app downloads and updates; the weekly test that restores an encrypted backup into temporary, isolated containers</td></tr>
+        <tr><td>Google LLC</td><td>Sign-in with Google (if you choose it)</td></tr>
+    </tbody>
+</table>
+<p>We may also disclose data if the law requires it, to protect our rights or users' safety, or as part of a merger or sale of the business (with notice to you).</p>
+<!-- LEGAL REVIEW: confirm the provider list and entities against signed DPAs. -->
+
+<h2 id="transfers">4. International transfers</h2>
+<p>Our providers run servers in several countries, including the United States. When data leaves the EU, UK or Switzerland, we rely on the EU-US Data Privacy Framework where the provider is certified, or on the European Commission's Standard Contractual Clauses (and the UK Addendum), plus safeguards such as encryption in transit. You can ask us for a copy of these safeguards.
+<!-- LEGAL REVIEW: transfer mechanism per provider; transfer impact assessments. --></p>
+
+<h2 id="retention">5. How long we keep data</h2>
+<table>
+    <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
+    <tbody>
+        <tr><td>Your account, devices and plan</td><td>Until you delete your account. Deletion is immediate (see section 6).</td></tr>
+        <tr><td>Sign-in links, sessions, device codes</td><td>Until they expire (minutes to 30 days), then deleted within about 25 hours</td></tr>
+        <tr><td>Tamma AI run data</td><td>Deleted within 48 hours of the run's last activity, and never kept more than 7 days after the run starts (copies in encrypted backups expire as described below)</td></tr>
+        <tr><td>Tamma AI account records (device ids and public keys, revoked-device records, which server your account uses)</td><td>No fixed expiry: they are needed while you use Tamma AI. Erased when you delete your account; a revoked device's record is kept until then so the device can't be used again. Copies in encrypted backups expire as described below</td></tr>
+        <tr><td>Relay messages</td><td>At most 24 hours (delivery receipts up to 7 days)</td></tr>
+        <tr><td>Service logs</td><td>Tamma AI servers at Hetzner: about 30 days. desktop.tamma.dev, Tamma AI Lite, the relay and the websites: no per-request logs. Cloudflare and Hetzner (including its load balancer) keep their own network and security logs under their own retention policies</td></tr>
+        <tr><td>Database recovery copies kept by our hosting provider</td><td>Up to 30 days, then overwritten</td></tr>
+        <tr><td>Encrypted nightly backups of the Tamma AI servers at Hetzner (stored with Cloudflare in the EU), used to recover from a failure and, once a week, to test that a restore works</td><td>About 30 days after each backup is taken, then deleted. If we ever restore the Tamma AI servers from a backup, we repeat every account deletion made since that backup before the service is used again.</td></tr>
+        <tr><td>A record that an account was deleted from Tamma AI (its random account and seat ids and the time only, no name or email), held by Cloudflare on its global network so that a deletion can be repeated after a restore</td><td>30 days, then deleted automatically</td></tr>
+        <tr><td>Billing and invoice records (held by Stripe)</td><td>{{BILLING_RETENTION}} (required by tax law)</td></tr>
+    </tbody>
+</table>
+<!-- LEGAL REVIEW: confirm log retention for desktop.tamma.dev (Cloudflare) and the Tamma AI servers. -->
+
+<h2 id="rights">6. Your rights</h2>
+<p>Two things you can do yourself, at any time, on the <a href="https://desktop.tamma.dev/account">account page</a> at desktop.tamma.dev:</p>
+<ul>
+    <li><strong>Download my data:</strong> a JSON file with everything desktop.tamma.dev holds about you.</li>
+    <li><strong>Delete my account:</strong> after you confirm, we immediately delete your account, email, name, sign-in methods, sessions, devices and plan, and sign you out. We also revoke your devices on Tamma AI and erase its records of them, and delete your customer record at Stripe, which cancels any subscription. Tamma AI run data is deleted automatically within 48 hours. Copies in encrypted backups are deleted when those backups expire, about 30 days after each backup is taken. If we ever restore the Tamma AI servers from a backup, we repeat every account deletion made since that backup before the service is used again; to do that, we keep a record of the deletion (random ids and the time only) for 30 days. If one of those other services is briefly unavailable, we keep retrying automatically until it is done. Stripe may keep invoice records that tax law requires.</li>
+</ul>
+<p>Depending on where you live, you can also ask us to:</p>
+<ul>
+    <li><strong>access</strong> your data and get a copy;</li>
+    <li><strong>correct</strong> inaccurate data;</li>
+    <li><strong>delete</strong> your data;</li>
+    <li><strong>port</strong> your data to another service in a machine-readable format;</li>
+    <li><strong>restrict</strong> or <strong>object</strong> to processing based on legitimate interests.</li>
+</ul>
+<p>Email <a href="mailto:{{PRIVACY_EMAIL}}">{{PRIVACY_EMAIL}}</a> for anything you can't do yourself. We will verify your identity (usually by replying from the email on your account) and answer within one month (GDPR) or 45 days (California), and tell you if we need longer. It is free. You may use an authorised agent; we may ask for proof of their authority.</p>
+<p>You can also complain to a data protection authority, for example where you live or work. Our lead authority is {{SUPERVISORY_AUTHORITY}}. In the UK this is the Information Commissioner's Office (ico.org.uk).</p>
+
+<h2 id="california">7. California residents (CCPA/CPRA)</h2>
+<p>In the last 12 months we collected these categories of personal information:</p>
+<ul>
+    <li><em>identifiers:</em> name, email, user and device ids, and IP address in network logs;</li>
+    <li><em>commercial information:</em> plan and subscription;</li>
+    <li><em>internet or network activity:</em> sign-in records;</li>
+    <li><em>sensitive personal information</em>, limited to account log-in credentials and used only to let you sign in.</li>
+</ul>
+<p>Sources, purposes, recipients and retention are described above.</p>
+<ul>
+    <li><strong>We do not sell or share personal information</strong> (as California law defines "sell" and "share"), and have not done so in the last 12 months. We do not knowingly sell or share data of anyone under 16.</li>
+    <li>We honour <strong>Global Privacy Control</strong> browser signals as a request to opt out of sale and sharing, although we do neither.</li>
+    <li>We use sensitive personal information only for the purposes the law permits, so we do not offer a "Limit the use of my sensitive personal information" link.</li>
+    <li>You have the right to know, delete and correct, as described in section 6. We will not discriminate against you for using these rights.</li>
+</ul>
+<!-- LEGAL REVIEW: CCPA thresholds and categories. -->
+
+<h2 id="security">8. Security</h2>
+<p>We encrypt data in transit (TLS). We store sign-in tokens and codes only as hashes, and bind each device to its own key. Only a small number of named administrators can access account data. If a breach affects your data, we will notify the relevant authority within 72 hours where required, and tell you without undue delay when there is a high risk to you.</p>
+
+<h2 id="children">9. Children</h2>
+<p>Tamma is a tool for software developers. It is not meant for anyone under 16, and we do not knowingly collect their data. If you think a child has given us data, contact us and we will delete it.</p>
+
+<h2 id="cookies">10. Cookies</h2>
+<p>desktop.tamma.dev uses only a strictly necessary session cookie to keep you signed in, a strictly necessary sign-in check cookie that lasts 10 minutes when you sign in with GitHub or Google, and two preference cookies that remember the language and colour theme you picked. tamma.dev and wiki.tamma.dev set no cookies of their own. We use no analytics, advertising or tracking cookies, so we don't show a cookie banner.</p>
+
+<h2 id="changes">11. Changes</h2>
+<p>We will post changes here with a new version and date, and tell account holders by email before material changes take effect.</p>
+</main>
+<footer class="legal-footer"><a href="/">tamma.dev</a> · <a href="/terms">Terms</a> · <a href="/subprocessors">Sub-processors</a></footer>
+</body>
+</html>
