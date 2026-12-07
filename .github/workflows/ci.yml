@@ -25,13 +25,15 @@ jobs:
         run: |
           # Any resource loaded from another host (src=, <link href=, CSS url()/@import)
           # fails, except our own domains. Plain <a href> links to other sites are fine.
-          if grep -rnoE '(src|srcset|data|poster)="https?://[^"]+|<link[^>]+href="https?://[^"]+|url\(["'"'"']?https?://[^)"'"'"']+|@import[^;]*https?://[^;]+' public/ \
-             | grep -vE 'https?://([a-z0-9-]+\.)*(tamma\.dev|its-done\.dev)(/|"|$)'; then
+          # Text files only (-I); case-insensitive; single or double quotes; protocol-relative URLs too.
+          if grep -rIinoE --include='*.html' --include='*.css' --include='*.js' --include='*.svg' \
+               "(src|srcset|data|poster)=[\"']?(https?:)?//[^\"' >]+|<link[^>]+href=[\"']?(https?:)?//[^\"' >]+|url\([\"']?(https?:)?//[^)\"']+|@import[^;]*(https?:)?//[^;]+" public/ \
+             | grep -viE "((src|srcset|data|poster|href)=[\"']?|url\([\"']?|@import[^/]*)(https?:)?//([a-z0-9-]+\.)*(tamma\.dev|its-done\.dev)([/\"'?)]|\$)"; then
             echo "::error::public pages must not load resources from third-party hosts"; exit 1
           fi
-          if grep -rnE 'googletagmanager|google-analytics|cloudflareinsights|plausible|posthog' public/; then
+          if grep -rIniE 'googletagmanager|google-analytics|cloudflareinsights|plausible|posthog' public/; then
             echo "::error::no analytics or trackers"; exit 1
           fi
-          if grep -nE '<form|type="email"' public/index.html public/privacy.html public/terms.html public/subprocessors.html; then
+          if grep -rniE --include='*.html' "<form|type=[\"']?email" public/; then
             echo "::error::the site collects no personal data; remove the form or update the privacy policy first"; exit 1
           fi

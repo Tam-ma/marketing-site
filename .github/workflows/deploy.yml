@@ -113,6 +113,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_WRITE_LOGS: "false"
         run: |
           set -euo pipefail
           umask 077
@@ -121,7 +122,16 @@ jobs:
             const fs = require("node:fs");
             const os = require("node:os");
             const path = require("node:path");
-            const w = (args) => execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+            // On failure, report only the exit status: the thrown error carries
+            // stdout, which can hold keys (email addresses).
+            const w = (args) => {
+              try {
+                return execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 256 * 1024 * 1024 });
+              } catch (err) {
+                console.log(`::error::wrangler ${args.slice(0, 3).join(" ")} failed (status ${err.status ?? "?"}, ${err.code ?? err.signal ?? "no code"}).`);
+                process.exit(1);
+              }
+            };
             // Every namespace this site ever bound as SIGNUPS: the default
             // titles, any "tamma-marketing-site*SIGNUPS*" title (env/preview
             // variants), and the id the old [env.production] config bound.
