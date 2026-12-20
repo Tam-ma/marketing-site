@@ -34,10 +34,10 @@
   "homepage": "https://tamma.dev",
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260426.1",
-    "sharp": "^0.34.4",
+    "sharp": "^0.35.6",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
-    "wrangler": "^4.85.0"
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=18.0.0",
