@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+@./AGENTS.md
+
 ## What this is
 
 Marketing / "Coming Soon" site for **Tamma** ("the autonomous development platform that maintains itself"), deployed on Cloudflare. Vanilla HTML/CSS frontend in `public/`, served by a tiny TypeScript Worker. **The site collects no personal data**: no mailing list, no forms, no analytics, no KV/D1. No frontend framework, no build step for the HTML — pages are hand-authored and served as static assets.
